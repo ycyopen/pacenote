@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pacenote"
+  short_description: "Durable project state for agent handoff"
+  default_prompt: "Use $pacenote to resume this project from its durable state and continue safely."
