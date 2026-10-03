@@ -28,6 +28,8 @@ Keep only current semantic truth needed by the next agent:
 
 Do not make `state.md` a full history. Move sequence and evidence detail to `journal.md`.
 
+Record a reference Git commit in state when it helps handoff or identifies the version tested.
+
 Update affected facts, progress, verification, blockers, and next actions whenever they change during authorized work. Preserve still-valid objectives, constraints, decisions, and uncertainty. A new action summary must not replace the whole handoff snapshot. Include useful references to entries in `.pacenote/journal.md` and `.pacenote/decisions.md` so the next agent can read relevant history; these references do not replace reading relevant entries in both files.
 
 ### `journal.md`
@@ -47,6 +49,8 @@ Use as an append-only semantic journal for:
 `journal.md` is not a raw shell log. Summarize commands and evidence enough for handoff, and keep important output paths or refs.
 
 Record meaningful checkpoints, interrupted work, and partial failures as well as successes. State what landed, what remains incomplete, and what verification is pending. Do not create an entry for every command.
+
+Record the Git commit SHA in the journal when committing.
 
 ### `decisions.md`
 

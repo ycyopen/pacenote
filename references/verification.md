@@ -54,6 +54,8 @@ Do not claim full correctness from a smoke test.
 
 ## Evidence boundaries
 
+Record test results separately from Git commit results. If tests were not run, say so; a successful Git commit must not be reported as passing tests.
+
 Distinguish a change landing, selected tests passing, a real workflow being verified, and the overall objective being met. Record which level the available evidence supports, with the relevant revision, artifact, dataset, or execution context when needed. Historical results are not fresh verification after later changes.
 
 Keep important observations separate from interpretations. A hypothesis, causal explanation, or projected consequence does not become a verified fact by being copied into state or decisions. Preserve conflicting or insufficient evidence as uncertainty.
