@@ -20,7 +20,7 @@
 
 ## Latest evidence
 
-- 
+- Relevant journal/decision IDs and what they support:
 
 ## Next action
 

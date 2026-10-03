@@ -28,6 +28,8 @@ Keep only current semantic truth needed by the next agent:
 
 Do not make `state.md` a full history. Move sequence and evidence detail to `journal.md`.
 
+Update affected facts, progress, verification, blockers, and next actions whenever they change during authorized work. Preserve still-valid objectives, constraints, decisions, and uncertainty. A new action summary must not replace the whole handoff snapshot. Include useful references to entries in `.pacenote/journal.md` and `.pacenote/decisions.md` so the next agent can read relevant history; these references do not replace reading relevant entries in both files.
+
 ### `journal.md`
 
 Answer: "How did we get here?"
@@ -44,6 +46,8 @@ Use as an append-only semantic journal for:
 
 `journal.md` is not a raw shell log. Summarize commands and evidence enough for handoff, and keep important output paths or refs.
 
+Record meaningful checkpoints, interrupted work, and partial failures as well as successes. State what landed, what remains incomplete, and what verification is pending. Do not create an entry for every command.
+
 ### `decisions.md`
 
 Answer: "Why did we choose this path?"
@@ -52,12 +56,16 @@ Record only durable decisions: choices that affect future work, architecture, re
 
 Do not record routine implementation choices, obvious edits, or details fully explained by the diff.
 
+Record a durable decision when it is made or changed; do not defer it until alignment. When replacing a known decision, name its ID, the affected scope, and the reason in the new entry (for example, `Supersedes: D0003 delivery order only`). Preserve the earlier rationale. Update affected current state at the same time; a full review of older decisions can wait for alignment.
+
 ## IDs and timestamps
 
 - Journal entries: `T0001`, `T0002`, ...
 - Decision entries: `D0001`, `D0002`, ...
 - Timestamp: ISO-8601 with timezone when practical.
 - Use `Related journal: T####` when a decision comes from a specific action.
+
+Continue the project's existing numbering during routine updates; no full-history uniqueness scan is required per entry. Avoid reusing an ID already known to be in use. During requested alignment, check duplicate IDs and ambiguous references and apply the historical correction rules in `recovery.md`. Resolve ambiguity immediately only when it affects current work.
 
 ## Suggested sections
 
@@ -124,6 +132,7 @@ Rationale:
 - ...
 
 Optional:
+- Supersedes: D#### — affected scope (only when replacing a decision)
 - Alternatives considered:
 - Consequences:
 - Revisit when:

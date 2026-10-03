@@ -29,6 +29,8 @@ Examples:
 
 If outcome verification is delegated, record who or what will verify next and why local verification was not done.
 
+Follow the user's specified fact-checking method. When checks are reserved for the user or a named external verifier, report the required scope or delegate only as authorized; do not independently run those checks. Keep the result pending until evidence returns.
+
 ## Reporting
 
 Report in chat:
@@ -49,3 +51,11 @@ Match verification cost to risk:
 - explicit skipped/delegated verification when full validation is unavailable, expensive, or blocked.
 
 Do not claim full correctness from a smoke test.
+
+## Evidence boundaries
+
+Distinguish a change landing, selected tests passing, a real workflow being verified, and the overall objective being met. Record which level the available evidence supports, with the relevant revision, artifact, dataset, or execution context when needed. Historical results are not fresh verification after later changes.
+
+Keep important observations separate from interpretations. A hypothesis, causal explanation, or projected consequence does not become a verified fact by being copied into state or decisions. Preserve conflicting or insufficient evidence as uncertainty.
+
+Describe results within the tested scope (for example, the reviewed cases passed), not as universal guarantees such as all errors eliminated. Completing document alignment establishes record consistency and completeness only to the reviewed scope; it does not complete pending factual or runtime verification.

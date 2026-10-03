@@ -1,6 +1,6 @@
 ---
 name: pacenote
-description: Durable project-state protocol for AI agent continuity and handoff. Use when a project has an existing `.pacenote/` directory, when the user asks to resume from durable state, when work is expected to span sessions or agents, when state drift/recovery matters, or when authorized implementation work needs semantic state, evidence, and decisions recorded. Do not use it to create or update files during pure discussion, naming, brainstorming, comparison, or when the user says not to modify files.
+description: Durable project-state protocol for AI agent continuity and handoff. Use when a project has an existing `.pacenote/` directory, when the user asks to resume from durable state, when work is expected to span sessions or agents, when state drift/recovery matters, or when authorized implementation work needs semantic state, evidence, and decisions recorded. Read-only tasks do not authorize file changes. Maintain existing records as part of authorized implementation or repair; creating a new `.pacenote/` requires explicit user approval. Respect explicit restrictions on edits.
 ---
 
 # Pacenote
@@ -18,11 +18,11 @@ Default project-local layout:
 
 ## Core controls
 
-State the active mode before changing project files:
+At the start of each task, explicitly state the mode, intended action, and scope boundaries. When the mode changes, state the new mode and what will happen next. Do not repeat the mode in every progress update or ask again for authorization already clearly given.
 
-- `mode=read`: inspect `.pacenote/`, authoritative project sources, and actual project state. Do not write unless the user asked to align state files or approved the write.
+- `mode=read`: inspect `.pacenote/`, authoritative project sources, and actual project state without modifying project files. Without explicit write authorization, remain in this mode.
 - `mode=execute`: perform an authorized bounded objective, verify it, then update Pacenote.
-- `mode=fix`: repair visible failure, drift, or interrupted work with scoped changes, then update Pacenote.
+- `mode=fix`: repair an evidenced failure, state drift, or abnormal interruption within an explicitly authorized bounded objective, then update Pacenote. It has the same authorization, verification, and recording requirements as execute mode, with repair-focused constraints.
 - `confirm=ask` by default: explain the next meaningful write before doing it.
 - `confirm=proceed` only when the user gives a bounded objective that already authorizes the relevant work.
 
@@ -32,11 +32,15 @@ If the user explicitly says not to modify anything, do not create or update `.pa
 
 Read existing `.pacenote/` automatically when present and relevant to the user's task.
 
-Ask before creating `.pacenote/` when the project would benefit from durable handoff because work is expected to cross sessions, agents, milestones, costly recovery points, or verification boundaries.
+When durable state would help the project, briefly explain why and suggest creating `.pacenote/`. Create it only with explicit user approval. Do not repeat the suggestion after the user declines unless circumstances materially change. See `references/workflow.md` for recommended creation triggers.
+
+During authorized implementation or repair, maintaining an existing `.pacenote/` is part of the task. Update affected records whenever project state changes; separate maintenance approval is not required.
+
+This does not authorize creating a new `.pacenote/`, unrelated historical cleanup, or committing changes. Respect explicit restrictions on edits and report any resulting stale records.
 
 Do not create or update `.pacenote/` when:
 
-- the user is only discussing naming, planning, architecture, comparison, or feasibility;
+- the task is read-only or relevant file changes are not authorized;
 - the user says "先不要改", "do not modify", or equivalent;
 - the task is one-shot and fully resolved in chat;
 - the project already has another suitable tracking system and the user has not approved adding Pacenote;
@@ -56,12 +60,13 @@ If Pacenote conflicts with direct evidence, treat it as state drift. Stop broad 
 
 ## Mode selection
 
-| Situation | Mode |
-|---|---|
-| Existing `.pacenote/`, status question, handoff, resume, or "do not change" | `mode=read` |
-| Authorized bounded implementation, cleanup, migration, or documentation work | `mode=execute` |
-| Failing tests, error output, interrupted work, stale state, or state drift | `mode=fix` |
-| Vague "continue", "auto", or "do whatever is needed" without endpoint | Ask for a bounded objective before writing |
+1. Without explicit authorization to modify project files, or when writes are forbidden, use `mode=read`.
+2. With explicit write authorization and a bounded objective:
+   - Use `mode=fix` to repair an evidenced failure, state drift, or abnormal interruption.
+   - Use `mode=execute` for other changes, including normal continuation.
+3. If the objective or scope is unclear, remain in `mode=read` until clarified.
+
+An existing `.pacenote/` determines what to read, not permission to write. Discovering a problem does not authorize repair. A request to implement or repair a specified change is explicit authorization within that scope; inspection, discussion, or an ambiguous request to continue is not.
 
 ## Required read order
 
@@ -69,10 +74,10 @@ When `.pacenote/` exists:
 
 1. Read this `SKILL.md`.
 2. Read `.pacenote/state.md`.
-3. Read the tail of `.pacenote/journal.md`.
-4. Read relevant entries in `.pacenote/decisions.md`.
+3. Read relevant entries in `.pacenote/journal.md`, including entries referenced by state and recent entries that may affect current work. A recent tail alone is not a complete handoff.
+4. Read relevant entries in `.pacenote/decisions.md`, including applicable decisions and any known replacements, whether or not state references them.
 5. Inspect actual project state needed for the request.
-6. Determine `mode=read|execute|fix`.
+6. Confirm the mode using the selection rules above before making changes; announce any mode change.
 
 Do not rely on default file search alone; explicitly check hidden `.pacenote/`.
 
@@ -83,10 +88,18 @@ After every logically complete `execute` or `fix` change group:
 - Run an implementation check to confirm the intended change landed.
 - Run or delegate outcome verification, and state what was not verified.
 - Append `.pacenote/journal.md` with the action, evidence, checks, result, and state impact.
-- Update `.pacenote/state.md` with current truth, evidence refs, blockers, and next action.
-- Update `.pacenote/decisions.md` only for durable decisions that affect future work. If nothing decision-worthy changed, leave it unchanged and say so in the journal entry.
+- Keep `.pacenote/state.md` current whenever work changes the objective, progress, known facts, verification status, blockers, or next action. Update affected information promptly; preserve other still-valid handoff context instead of replacing the snapshot with the latest action summary.
+- Record durable decisions when they are made or changed, including which earlier decision or part they replace. If nothing decision-worthy changed, leave `decisions.md` unchanged and say so in the journal entry.
+
+Record meaningful checkpoints and partial failures before pausing when possible, including completed work, remaining work, and pending verification. Do not wait for success to document changed state; individual commands do not each need an entry.
 
 Do not treat `decisions.md` as a command log. Operational sequence and verification belong in `journal.md`.
+
+## On-demand alignment
+
+Routine updates keep state current; they do not require a full history scan or cross-file audit. When the user requests document alignment or cleanup, use `references/workflow.md` to check consistency and completeness, and `references/recovery.md` for historical corrections. Do not schedule automatic alignment or recurring reminders.
+
+Resolve a discovered contradiction that affects current state or the next action locally, or mark it uncertain, without waiting for an alignment pass. Inspection alone does not authorize document edits. Follow the user's chosen fact-checking method; document consistency is not proof that project claims are true.
 
 ## Handoff
 
@@ -94,10 +107,12 @@ On compaction, model switch, "接手", "跟上目前狀態", or similar:
 
 1. Re-read this file.
 2. Re-read `.pacenote/state.md`.
-3. Read recent `.pacenote/journal.md`.
-4. Read relevant `.pacenote/decisions.md`.
+3. Read relevant entries in `.pacenote/journal.md`, including entries referenced by state and recent entries that may affect current work.
+4. Read relevant entries in `.pacenote/decisions.md`, including applicable decisions and any known replacements, whether or not state references them.
 5. Compare with actual project state when the next action depends on it.
 6. Continue from durable state and direct evidence, not chat memory alone.
+
+Handoff does not automatically require a full alignment pass.
 
 ## References
 

@@ -15,6 +15,7 @@ Rationale:
 - 
 
 Optional:
+- Supersedes: D#### — affected scope (only when replacing a decision)
 - Alternatives considered:
 - Consequences:
 - Revisit when:
