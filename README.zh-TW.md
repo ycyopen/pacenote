@@ -1,0 +1,161 @@
+# Pacenote
+
+[English](README.md)
+
+Pacenote 透過結構化 Markdown 紀錄維護專案歷史與目前狀態，支援 agent 交接、跨 session 的工作延續，以及復原。
+
+目前以 agent skill 的形式提供。
+
+## 目的
+
+你可以透過紀錄了解專案目前的狀態與下一步。繼續工作或換 agent 接手時，再查閱先前的嘗試、證據與決策理由。
+
+Pacenote 適合跨 session 或多個 agent 參與的專案。它的規則針對以下常見問題：
+
+- 根據過期的聊天摘要繼續工作。
+- 沒有保存失敗結果，導致重複嘗試同一條路。
+- 把寫進狀態檔的假設當成已驗證事實。
+- 用最新一次動作摘要覆蓋整個專案狀態。
+- 換 agent 接手後，遺失原本做決策的理由。
+- 驗證仍待完成，卻回報整個工作已經完成。
+
+你可以在沒有 Git 的情況下使用，也能用於程式開發以外的專案。能在聊天室一次解決的小任務通常不需要狀態檔。
+
+## 工作流程與功能
+
+### 專案狀態檔
+
+Pacenote 在專案內使用三個 Markdown 檔案：
+
+```text
+.pacenote/
+├── state.md
+├── journal.md
+└── decisions.md
+```
+
+- `state.md`：目前目標、進度、已知事實、不確定事項、驗證狀態與下一步。
+- `journal.md`：工作節點、證據、結果、失敗嘗試與部分進展。
+- `decisions.md`：影響後續工作的選擇、理由、取捨，以及對先前決策的替代。
+
+這三個檔案合稱專案的 **Project Control Block**，名稱借自作業系統。Agent 保存足夠的狀態，讓下一個 session 能接續工作；紀錄摘要整理操作與結果，不照抄整段聊天或命令輸出。
+
+### 預設流程
+
+1. 讀取目前狀態、相關 journal 紀錄與適用的決策。
+2. 查看本次任務需要的實際專案證據。
+3. 開始工作前，說明 mode、預計動作與範圍。
+4. 在授權範圍內執行有明確終點的工作。
+5. 確認修改確實落地，並驗證結果；若驗證待完成或交由他人執行，就明確回報。
+6. 保持受影響的狀態最新，記錄重要工作節點，並保存值得延續的決策。
+
+工作期間要保持狀態最新，失敗或中斷時也要記錄。需要檢查紀錄的一致性與完整性時，再要求文件對齊，不必每輪或每次交接都做。
+
+### 使用模式與授權
+
+| Mode | 用途 |
+|---|---|
+| `mode=read` | 檢查與回報，不修改專案檔案。 |
+| `mode=execute` | 執行已明確授權、有明確終點的目標。 |
+| `mode=fix` | 在明確授權範圍內，修復有證據的失敗、狀態偏移或中斷的工作。 |
+
+發現問題不代表獲得修復授權。除非使用者限制相關編輯，維護既有 Pacenote 紀錄是已授權實作或修復的一部分。新建 `.pacenote/` 則需要明確同意。
+
+### 驗證與復原
+
+Agent 要確認修改是否落地，以及是否達到要求的結果。若某項檢查由使用者或外部驗證者執行，agent 在取得證據前應將它記為待驗證。
+
+紀錄不能取代直接證據或具權威性的專案要求。如果紀錄與實際狀態不符，agent 應調查差異，並只在獲得寫入授權的範圍內修正紀錄。
+
+### Git 參照
+
+Git 追蹤檔案版本；Pacenote 追蹤專案的語意狀態。Pacenote 的維護不依賴 commit，使用 skill 也不代表授權提交 Git commit。
+
+提交時，在 journal 記錄 Git commit SHA。當有助於交接或辨識測試過的版本時，也可以在 state 記錄參照用的 Git commit。測試結果與 Git commit 結果分開記錄。
+
+使用 Pacenote 不需要把 `.pacenote/` 放進 Git。
+
+## 安裝
+
+將這個 repository 放進目前 agent client 設定的 skill 目錄，資料夾名稱使用 `pacenote`。保留 `SKILL.md`、`references/`、`templates/` 與 `agents/` 的相對結構。
+
+Skill 目錄放可重複使用的規則。各專案的 `.pacenote/` 放自己的紀錄。
+
+如果 client 沒有原生 skill 載入功能，可以要求它在使用協議前先讀取本 repository 的 [`SKILL.md`](SKILL.md)。
+
+### 更新
+
+如果是手動 Git clone 的安裝方式，可以執行：
+
+```bash
+git -C <pacenote-skill-directory> pull --ff-only
+```
+
+更新前先檢查本地對 skill 的修改。更新 skill 不會自動重寫既有專案紀錄。
+
+## 使用範例
+
+### 為新專案建立紀錄
+
+```text
+使用 Pacenote，幫這個專案建立 .pacenote/。
+先讀既有專案檔案，不確定的地方要標註。
+```
+
+Agent 使用內附模板，不覆蓋既有紀錄。
+
+### 唯讀接手
+
+```text
+讀取這個專案的 Pacenote 紀錄並查看目前狀態。
+告訴我阻塞點與下一步，不要修改任何東西。
+```
+
+Agent 使用 `mode=read`，在聊天室回報差異，不直接修正檔案。
+
+### 實作或修復指定範圍
+
+```text
+在既有報表頁面新增 CSV 匯出並測試。
+維護既有 Pacenote 紀錄，不要 commit 或 push。
+```
+
+```text
+修復這份測試輸出顯示的失敗。
+保持修復範圍，並把結果記錄在既有 Pacenote 檔案。
+```
+
+Agent 使用 `mode=execute` 或 `mode=fix`，驗證相關修改，並在任務授權範圍內維護既有紀錄。
+
+### 要求文件對齊
+
+```text
+檢查 Pacenote 紀錄是否符合目前專案。
+更新矛盾或不完整的紀錄，並回報仍需要驗證的說法。
+```
+
+對齊是在檢查紀錄，本身不代表專案裡的每個說法都已經驗證正確。
+
+## 檔案介紹
+
+| 路徑 | 用途 |
+|---|---|
+| [`SKILL.md`](SKILL.md) | 執行時規則與核心控制。 |
+| [`references/state-files.md`](references/state-files.md) | 檔案分工、紀錄格式與版本參照。 |
+| [`references/workflow.md`](references/workflow.md) | read、execute、fix、建立與對齊流程。 |
+| [`references/verification.md`](references/verification.md) | Implementation checks、outcome verification 與證據邊界。 |
+| [`references/recovery.md`](references/recovery.md) | 交接、中斷的工作、狀態偏移與歷史修正。 |
+| [`templates/`](templates/) | 經授權建立專案紀錄時使用的模板。 |
+| [`agents/openai.yaml`](agents/openai.yaml) | Codex skill 的介面 metadata。 |
+
+## 目前狀態與限制
+
+目前標記版本：**0.2.0**。
+
+Pacenote 沿用 NASA 課程 skill 的狀態紀錄機制，不保留其課程特化的系統操作規則。開發方向依據專案使用回饋調整。
+
+- 協議不保證事實正確、執行成功或交接完整。
+- Agent 的載入與遵循程度會因模型、client、context 與設定而異。
+- 狀態檔可能過期，重要判斷仍需要當前證據。
+- 目前沒有初始化 script、自動對齊排程或自動化 agent 評估套件。
+- 不要把憑證或其他敏感資訊放進會分享給他人的紀錄。
