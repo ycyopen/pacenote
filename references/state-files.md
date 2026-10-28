@@ -24,13 +24,18 @@ Keep only current semantic truth needed by the next agent:
 - known facts with evidence refs;
 - open blockers and uncertainty;
 - latest verification status;
-- next recommended action.
+- next recommended action;
+- locations and responsibilities of relevant working records, if any.
 
 Do not make `state.md` a full history. Move sequence and evidence detail to `journal.md`.
 
 Record a reference Git commit in state when it helps handoff or identifies the version tested.
 
 Update affected facts, progress, verification, blockers, and next actions whenever they change during authorized work. Preserve still-valid objectives, constraints, decisions, and uncertainty. A new action summary must not replace the whole handoff snapshot. Include useful references to entries in `.pacenote/journal.md` and `.pacenote/decisions.md` so the next agent can read relevant history; these references do not replace reading relevant entries in both files.
+
+Use an optional `Record locations and responsibilities` section, or an existing equivalent. Describe where relevant records are kept, what information each maintains, when it needs updating, and how it relates to the core records.
+
+Keep this description concise and update it when adopted locations or responsibilities change. Link to an existing project index where useful. Do not list the entire file tree or treat this description as an exhaustive inventory. These are information requirements, not mandatory entry fields.
 
 ### `journal.md`
 
@@ -81,6 +86,14 @@ Continue the project's existing numbering during routine updates; no full-histor
 ## Current objective
 
 ## Current state
+
+<!-- Optional: include when relevant working records exist.
+
+## Record locations and responsibilities
+
+Describe their paths, responsibilities, update conditions, and
+relationships to the core records. Reuse an existing index if suitable.
+-->
 
 ## Known facts
 

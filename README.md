@@ -40,6 +40,8 @@ Pacenote uses three Markdown files inside the project:
 
 These files form the project's **Project Control Block**, a term borrowed from operating systems. An agent saves enough state for another session to resume work, summarizing actions and results rather than copying the entire chat or command output.
 
+Keep additional working records wherever the project already maintains them. State describes their locations, responsibilities, and update conditions. Agents use this description alongside existing project conventions to find and maintain relevant records. Discuss new arrangements before adopting them when neither conventions nor the user's request establish them.
+
 ### Default workflow
 
 1. Read the current state, relevant journal entries, and applicable decisions.

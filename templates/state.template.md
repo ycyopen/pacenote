@@ -10,6 +10,14 @@
 
 - Summary:
 
+<!-- Optional: include when relevant working records exist.
+
+## Record locations and responsibilities
+
+Describe their paths, responsibilities, update conditions, and
+relationships to the core records. Reuse an existing index if suitable.
+-->
+
 ## Known facts
 
 - 

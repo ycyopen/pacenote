@@ -46,6 +46,16 @@ Do not create or update `.pacenote/` when:
 - the project already has another suitable tracking system and the user has not approved adding Pacenote;
 - writing would expand scope beyond the authorized task.
 
+## Record locations and responsibilities
+
+Reuse existing working documents and conventions; do not require additional files or fixed locations.
+
+In `state.md`, describe relevant working records: their locations, responsibilities, update conditions, and relationship to the core records.
+
+Discuss new ongoing records before introducing them when neither existing conventions nor the user's request establish their placement and purpose. Document adopted arrangements; keep proposals distinct.
+
+Within the authorized scope, update records whose information has changed. Keep detailed content in the responsible document and use necessary summaries and references elsewhere.
+
 ## Source-of-truth priority
 
 For current state and requirements, prefer:
@@ -76,7 +86,7 @@ When `.pacenote/` exists:
 2. Read `.pacenote/state.md`.
 3. Read relevant entries in `.pacenote/journal.md`, including entries referenced by state and recent entries that may affect current work. A recent tail alone is not a complete handoff.
 4. Read relevant entries in `.pacenote/decisions.md`, including applicable decisions and any known replacements, whether or not state references them.
-5. Inspect actual project state needed for the request.
+5. Read other working records relevant to the request, using `state.md`'s recorded locations when available and existing project conventions. Check actual files when recorded paths are missing or outdated, and inspect actual project state as needed.
 6. Confirm the mode using the selection rules above before making changes; announce any mode change.
 
 Do not rely on default file search alone; explicitly check hidden `.pacenote/`.
@@ -109,7 +119,7 @@ On compaction, model switch, "接手", "跟上目前狀態", or similar:
 2. Re-read `.pacenote/state.md`.
 3. Read relevant entries in `.pacenote/journal.md`, including entries referenced by state and recent entries that may affect current work.
 4. Read relevant entries in `.pacenote/decisions.md`, including applicable decisions and any known replacements, whether or not state references them.
-5. Compare with actual project state when the next action depends on it.
+5. Read other working records relevant to the next action using the required read order above. Compare with actual project state as needed.
 6. Continue from durable state and direct evidence, not chat memory alone.
 
 Handoff does not automatically require a full alignment pass.

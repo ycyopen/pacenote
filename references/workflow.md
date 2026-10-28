@@ -10,7 +10,7 @@ Flow:
 
 1. Check explicitly for `.pacenote/`.
 2. If present, read `.pacenote/state.md`, then relevant entries in `.pacenote/journal.md` (state references and recent changes), then relevant entries in `.pacenote/decisions.md` (applicable decisions and known replacements, whether or not state references them).
-3. Inspect authoritative project sources and actual state only as needed.
+3. Read other relevant working records following `SKILL.md`'s required read order. Inspect authoritative project sources and actual state only as needed.
 4. If direct evidence conflicts with Pacenote, report state drift. Update files only if writes are authorized.
 5. End with current objective, known facts, uncertainty, and the next bounded action.
 
@@ -24,7 +24,7 @@ Flow:
 
 1. Confirm objective, endpoint, constraints, and write authorization.
 2. If the Project Control Block exists, read `.pacenote/state.md`, then relevant entries in `.pacenote/journal.md` and `.pacenote/decisions.md` using the required read order in `SKILL.md`.
-3. Inspect actual project state and relevant authoritative sources.
+3. Read other relevant working records following `SKILL.md`'s required read order. Inspect actual project state and authoritative sources.
 4. Make the smallest complete change group that satisfies the objective.
 5. Run an implementation check.
 6. Run or delegate outcome verification.
@@ -35,6 +35,8 @@ Flow:
 Stop when the bounded objective is complete, verification fails and needs input, or the next action would expand scope.
 
 Steps 7–9 maintain an existing `.pacenote/` as part of the authorized task; no separate maintenance approval is needed. They are routine recording, not a full alignment pass, and do not authorize creating a new `.pacenote/` or committing changes. Keep state current during the work when affected information changes; preserve other valid context. Record partial progress and failed verification before stopping when possible. If explicit edit restrictions prevent recording, report which records may be stale.
+
+Within the authorized scope, maintain other affected working records according to their documented responsibilities.
 
 ## `mode=fix`
 
@@ -60,7 +62,7 @@ Use this procedure when the user asks to inspect, organize, or align project rec
 
 1. Read `.pacenote/state.md`, relevant entries in `.pacenote/journal.md` (referenced history and recent changes), and relevant entries in `.pacenote/decisions.md` (applicable decisions and known replacements, whether or not state references them). Prioritize uncertain items and prior failures rather than rescanning everything.
 2. Separate internal document contradictions from claims requiring project or external evidence. Obtain evidence only through the user's permitted fact-checking method; otherwise report or delegate the unresolved checks.
-3. Check that state covers the current objective, progress, constraints, evidence, blockers, and next action, and that it agrees with the relevant journal and decisions.
+3. Check that state covers the current objective, progress, constraints, evidence, blockers, and next action, and agrees with relevant records. Within the requested scope, check recorded locations and responsibilities.
 4. Check historical IDs, references, corrections, and decision replacements within the alignment scope. Use `recovery.md` for repairs.
 5. If edits are authorized, consolidate the current snapshot while preserving valid context and historical provenance; append a journal entry describing corrections and remaining uncertainty. For inspection-only requests, report proposed corrections in chat.
 6. Read back the affected records and check their consistency. Report separately what was checked against project evidence and what remains pending.
