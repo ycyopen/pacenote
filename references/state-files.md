@@ -27,7 +27,7 @@ Keep only current semantic truth needed by the next agent:
 - next recommended action;
 - locations and responsibilities of relevant working records, if any.
 
-Do not make `state.md` a full history. Move sequence and evidence detail to `journal.md`.
+Keep each topic focused on its current status. Remove resolved blockers, superseded next actions, and completed-event details that no longer affect current work, after ensuring their history is preserved in the journal or the responsible project record. Retain relevant completion status, constraints, uncertainty, and evidence references.
 
 Record a reference Git commit in state when it helps handoff or identifies the version tested.
 

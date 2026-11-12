@@ -36,6 +36,8 @@ Stop when the bounded objective is complete, verification fails and needs input,
 
 Steps 7–9 maintain an existing `.pacenote/` as part of the authorized task; no separate maintenance approval is needed. They are routine recording, not a full alignment pass, and do not authorize creating a new `.pacenote/` or committing changes. Keep state current during the work when affected information changes; preserve other valid context. Record partial progress and failed verification before stopping when possible. If explicit edit restrictions prevent recording, report which records may be stale.
 
+Consolidate affected state topics during routine updates. This does not require a full-history review or an alignment pass; leave unrelated valid context intact.
+
 Within the authorized scope, maintain other affected working records according to their documented responsibilities.
 
 ## `mode=fix`
