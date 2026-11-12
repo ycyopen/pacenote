@@ -56,6 +56,8 @@ Do not claim full correctness from a smoke test.
 
 Record test results separately from Git commit results. If tests were not run, say so; a successful Git commit must not be reported as passing tests.
 
+Verification evidence must identify the artifact or version checked. Evidence from another copy applies only when the relevant contents and execution conditions match the deliverable. After changes, reassess which checks remain applicable and report unverified differences.
+
 Distinguish a change landing, selected tests passing, a real workflow being verified, and the overall objective being met. Record which level the available evidence supports, with the relevant revision, artifact, dataset, or execution context when needed. Historical results are not fresh verification after later changes.
 
 Keep important observations separate from interpretations. A hypothesis, causal explanation, or projected consequence does not become a verified fact by being copied into state or decisions. Preserve conflicting or insufficient evidence as uncertainty.

@@ -58,6 +58,14 @@ Flow:
 
 Use the same current-state and partial-progress recording rules as execute mode.
 
+## Deliverable preparation
+
+When the authorized objective includes preparing a deliverable, review the applicable requirements and the complete delivery scope before packaging. Identify required files, dependencies, entry points, documentation, and outputs; report missing items.
+
+Check that the generation or packaging process preserves the intended deliverable. Record its source and any manual changes or rebuild limitations in the relevant project records.
+
+At handoff, identify the current deliverable and its location, the verification evidence that applies to it, and whether submission or delivery is confirmed. File creation or packaging alone does not establish submission.
+
 ## Requested document alignment
 
 Use this procedure when the user asks to inspect, organize, or align project records. Keep the existing modes: inspect in `read`; make authorized document corrections in `execute` or `fix` as appropriate.
