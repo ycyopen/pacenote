@@ -62,13 +62,13 @@ Pacenote is one package with a main entry and three operation entries. They shar
 | `pacenote` | Inspect or resume work and maintain existing records during authorized tasks. |
 | [`pacenote-init`](skills/pacenote-init/SKILL.md) | Create project records without overwriting existing records. |
 | [`pacenote-tidy`](skills/pacenote-tidy/SKILL.md) | Update and condense records using known progress and available evidence, without a comprehensive audit. |
-| [`pacenote-align`](skills/pacenote-align/SKILL.md) | Check records against each other and actual project evidence within the requested scope; correct records as authorized. |
+| [`pacenote-align`](skills/pacenote-align/SKILL.md) | Check and correct records against each other and actual project evidence within the requested scope. |
 
 Routine maintenance does not need a separate update operation. Tidy can prepare records before handoff; ordinary handoff remains part of the main entry. Align includes necessary updating and condensing, so a separate tidy is not required afterward.
 
 Tidy primarily consolidates the current state snapshot. It may append missing history or a meaningful tidy checkpoint to the journal, but does not condense, rewrite, delete, or renumber existing journal entries. If no changes are needed, it does not manufacture an entry.
 
-Operations describe the requested work; `read`, `execute`, and `fix` describe how it may proceed. A preview or inspection-only request stays read-only even when it names an operation. None of these operations authorizes unrelated project changes or a Git commit.
+Operations describe the requested work; `read`, `execute`, and `fix` describe how it may proceed. A direct request to run an operation, including invoking its entry, authorizes its described record changes for the target project. Loading an entry automatically does not grant that authority, and a preview or inspection-only request stays read-only even when it names an operation. None of these operations authorizes unrelated project changes or a Git commit.
 
 ### Usage modes and authorization
 
@@ -80,11 +80,15 @@ Operations describe the requested work; `read`, `execute`, and `fix` describe ho
 
 Finding a problem does not authorize fixing it. During authorized implementation or repair, the agent maintains existing Pacenote records unless the user restricts those edits. Creating a new `.pacenote/` requires explicit approval.
 
+Before work exceeds existing authorization, the agent returns to read mode and asks the user. Authorized work proceeds without repeated approval requests.
+
 ### Verification and recovery
 
 The agent checks both whether the intended change landed and whether it achieved the required result. If the user or an external verifier must perform a check, the agent records it as pending until evidence returns.
 
 Records do not override direct evidence or authoritative project requirements. If they disagree with the actual project state, the agent investigates the discrepancy and corrects records only within its write authorization.
+
+Requirements and applicable decisions define what should be achieved; current evidence establishes what actually happened. Record a gap between them without lowering the requirement to match the result.
 
 ### Git references
 
@@ -184,7 +188,7 @@ Tidy checks the affected records after editing. It does not itself authorize new
 |---|---|
 | [`SKILL.md`](SKILL.md) | Main entry, shared controls, and operation routing. |
 | [`skills/`](skills/) | Init, tidy, and align operation entries. |
-| [`references/state-files.md`](references/state-files.md) | File responsibilities, entry formats, and version references. |
+| [`references/state-files.md`](references/state-files.md) | File responsibilities, IDs, entry guidance, and version references. |
 | [`references/workflow.md`](references/workflow.md) | Read, execute, fix, creation, tidy, alignment, and handoff workflows. |
 | [`references/verification.md`](references/verification.md) | Implementation checks, outcome verification, and evidence boundaries. |
 | [`references/recovery.md`](references/recovery.md) | Handoff, interrupted work, state drift, and historical corrections. |

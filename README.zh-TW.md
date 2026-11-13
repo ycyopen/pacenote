@@ -62,13 +62,13 @@ Pacenote 是同一套套件，提供主入口與三個操作入口，共用協�
 | `pacenote` | 查看或接續工作，並在已授權任務期間維護既有紀錄。 |
 | [`pacenote-init`](skills/pacenote-init/SKILL.md) | 建立專案紀錄，不覆蓋既有內容。 |
 | [`pacenote-tidy`](skills/pacenote-tidy/SKILL.md) | 依已知進展與現有證據更新、精簡紀錄，不啟動全面核實。 |
-| [`pacenote-align`](skills/pacenote-align/SKILL.md) | 在指定範圍核對紀錄彼此及與實際專案證據的差異，依授權修正。 |
+| [`pacenote-align`](skills/pacenote-align/SKILL.md) | 在指定範圍核對紀錄彼此及與實際專案證據的差異，並修正紀錄。 |
 
 日常維護不需要另外呼叫 update。Tidy 可以用於交接前整理；一般交接仍由主入口處理。Align 已包含必要的更新與精簡，不必完成後再呼叫一次 tidy。
 
 Tidy 主要整理目前的 state 快照。必要時可以向 journal 補記尚未保存的歷史或有意義的整理節點，但不會壓縮、重寫、刪除或重新編號既有 journal 紀錄。不需要修改時，不硬加一筆紀錄。
 
-操作說明要做什麼；`read`、`execute`、`fix` 說明目前如何進行。即使指定操作，預覽或僅檢查的要求仍維持唯讀。這些操作都不授權無關的專案修改或 Git commit。
+操作說明要做什麼；`read`、`execute`、`fix` 說明目前如何進行。明確要求執行操作，包括直接呼叫其入口，會授權該操作在目標專案的紀錄修改。Agent 自動載入入口不代表取得這項授權；即使指定操作，預覽或僅檢查的要求仍維持唯讀。這些操作都不授權無關的專案修改或 Git commit。
 
 ### 使用模式與授權
 
@@ -80,11 +80,15 @@ Tidy 主要整理目前的 state 快照。必要時可以向 journal 補記尚�
 
 發現問題不代表獲得修復授權。除非使用者限制相關編輯，維護既有 Pacenote 紀錄是已授權實作或修復的一部分。新建 `.pacenote/` 則需要明確同意。
 
+工作即將超出既有授權範圍時，agent 先回到 read 模式詢問使用者；已授權範圍內的工作不重複索取同意。
+
 ### 驗證與復原
 
 Agent 要確認修改是否落地，以及是否達到要求的結果。若某項檢查由使用者或外部驗證者執行，agent 在取得證據前應將它記為待驗證。
 
 紀錄不能取代直接證據或具權威性的專案要求。如果紀錄與實際狀態不符，agent 應調查差異，並只在獲得寫入授權的範圍內修正紀錄。
+
+要求與適用決策定義應達到什麼，當前證據說明實際發生什麼。兩者有落差時記錄差距，不為了符合結果而降低要求。
 
 ### Git 參照
 
@@ -184,7 +188,7 @@ Tidy 會在編輯後檢查受影響的紀錄，本身不授權新實驗、執行
 |---|---|
 | [`SKILL.md`](SKILL.md) | 主入口、共通規則與操作路由。 |
 | [`skills/`](skills/) | init、tidy、align 操作入口。 |
-| [`references/state-files.md`](references/state-files.md) | 檔案分工、紀錄格式與版本參照。 |
+| [`references/state-files.md`](references/state-files.md) | 檔案分工、ID、條目指引與版本參照。 |
 | [`references/workflow.md`](references/workflow.md) | read、execute、fix、建立、tidy、對齊與交接流程。 |
 | [`references/verification.md`](references/verification.md) | Implementation checks、outcome verification 與證據邊界。 |
 | [`references/recovery.md`](references/recovery.md) | 交接、中斷的工作、狀態偏移與歷史修正。 |

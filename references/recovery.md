@@ -10,7 +10,7 @@ When drift is suspected:
 2. Switch to `mode=read`.
 3. Rebuild current truth from minimal read-only checks using the user's permitted verification method. If independent checks are reserved for the user or another verifier, report or delegate them instead of performing them yourself.
 4. Prefer direct evidence over stale Pacenote.
-5. If writes are authorized, append a `state_drift` entry to `journal.md` and update `state.md`.
+5. If the correction is within existing authorization, announce the switch back to `mode=fix` before appending a `state_drift` entry to `journal.md` and updating `state.md`. If it exceeds that authorization, remain in read mode and ask the user first.
 6. Continue only after the next bounded action is clear.
 
 If the user forbids writes, report the proposed correction in chat and do not update Pacenote.
@@ -19,24 +19,18 @@ If the user forbids writes, report the proposed correction in chat and do not up
 
 When prior work appears incomplete:
 
-1. Read `.pacenote/state.md` next action and latest evidence.
-2. Read relevant entries in `.pacenote/journal.md`, including state references and recent entries around the interruption, and relevant entries in `.pacenote/decisions.md`, including applicable decisions and known replacements, whether or not state references them.
+1. Follow the [required read order](../SKILL.md#required-read-order), focusing on the next action, latest evidence, and records around the interruption.
+2. Identify which actions were attempted, which were confirmed, and which remain uncertain.
 3. Check actual file/system state before assuming the recorded action completed.
-4. Record the recovered truth before continuing if writes are authorized.
+4. Before recording recovered facts, use the shared mode rules to switch to execute or fix within existing authorization. If the needed work exceeds that scope, remain read-only and ask the user.
 
 ## Conflicting sources
 
-Use this priority:
-
-1. Direct current evidence.
-2. Authoritative project sources.
-3. Current `state.md`.
-4. Historical `journal.md` and `decisions.md`.
-5. Chat memory or assumptions.
+Use the main skill's [source-of-truth rules](../SKILL.md#source-of-truth-priority), distinguishing governing requirements and decisions from factual evidence about current state. An unmet requirement does not authorize changing the requirement.
 
 When two authoritative project sources conflict, stop and report the conflict unless one source clearly supersedes the other.
 
-Internal disagreement between state, journal, and decisions can be identified by reading the records; that alone does not establish which claim matches the project. Correct or mark an affected current-state claim uncertain promptly. Broader historical cleanup belongs in requested alignment.
+Internal disagreement between state, journal, and decisions can be identified by reading the records; that alone does not establish which claim matches the project. Within authorized writes, correct or mark an affected current-state claim uncertain promptly; otherwise report the proposed correction in chat. Broader historical cleanup belongs in requested alignment.
 
 ## Historical corrections during alignment
 

@@ -1,6 +1,6 @@
 # Workflow
 
-Pacenote uses three modes: `read`, `execute`, and `fix`. The init, tidy, and align operations select a workflow; they do not replace these modes or override edit restrictions. A direct request to perform a bounded operation authorizes its described record changes, not unrelated project changes or a Git commit. A preview, inspection-only request, or discussion does not authorize writes.
+Follow the [shared mode and authorization rules](../SKILL.md#core-controls-and-mode-selection) and [operation boundaries](../SKILL.md#operations). The init, tidy, and align operations select a workflow; they do not replace the read, execute, and fix modes.
 
 ## `mode=read`
 
@@ -9,12 +9,11 @@ Use whenever explicit authorization to modify project files is absent, writes ar
 Flow:
 
 1. Check explicitly for `.pacenote/`.
-2. If present, read `.pacenote/state.md`, then relevant entries in `.pacenote/journal.md` (state references and recent changes), then relevant entries in `.pacenote/decisions.md` (applicable decisions and known replacements, whether or not state references them).
-3. Read other relevant working records following `SKILL.md`'s required read order. Inspect authoritative project sources and actual state only as needed.
-4. If direct evidence conflicts with Pacenote, report state drift. Update files only if writes are authorized.
-5. End with current objective, known facts, uncertainty, and the next bounded action.
+2. If present, follow the [required read order](../SKILL.md#required-read-order). Inspect authoritative project sources and actual state only as needed.
+3. Report any state drift without editing records.
+4. End with current objective, known facts, uncertainty, and the next bounded action.
 
-Do not create or update `.pacenote/` in read mode. If the user explicitly approves creation or relevant changes, confirm the bounded objective and switch to execute or fix mode before writing.
+Do not create or update `.pacenote/` in read mode. If the user explicitly approves creation or relevant changes, state the bounded objective and switch to execute or fix mode before writing. Do not ask again for authorization already given.
 
 ## `mode=execute`
 
@@ -23,18 +22,17 @@ Use when the user explicitly authorizes a bounded implementation, cleanup, migra
 Flow:
 
 1. Confirm objective, endpoint, constraints, and write authorization.
-2. If the Project Control Block exists, read `.pacenote/state.md`, then relevant entries in `.pacenote/journal.md` and `.pacenote/decisions.md` using the required read order in `SKILL.md`.
-3. Read other relevant working records following `SKILL.md`'s required read order. Inspect actual project state and authoritative sources.
-4. Make the smallest complete change group that satisfies the objective.
-5. Run an implementation check.
-6. Run or delegate outcome verification.
-7. Append `journal.md`.
-8. Update `state.md`.
-9. Update `decisions.md` only for durable decisions.
+2. If the Project Control Block exists, follow the [required read order](../SKILL.md#required-read-order). Inspect actual project state and authoritative sources needed for the objective.
+3. Make the smallest complete change group that satisfies the objective.
+4. Run an implementation check.
+5. Run or delegate outcome verification.
+6. Append `journal.md`.
+7. Update affected current state in `state.md`.
+8. Update `decisions.md` only for durable decisions.
 
-Stop when the bounded objective is complete, verification fails and needs input, or the next action would expand scope.
+Stop when the bounded objective is complete or verification fails and needs input. If the next action would exceed authorization, return to read mode and ask the user before proceeding.
 
-Steps 7–9 maintain an existing `.pacenote/` as part of the authorized task; no separate maintenance approval is needed. They are routine recording, not a full alignment pass, and do not authorize creating a new `.pacenote/` or committing changes. Keep state current during the work when affected information changes; preserve other valid context. Record partial progress and failed verification before stopping when possible. If explicit edit restrictions prevent recording, report which records may be stale.
+These record updates maintain an existing `.pacenote/` as part of the authorized task; no separate maintenance approval is needed. They are routine recording, not a full alignment pass, and do not authorize creating a new `.pacenote/` or committing changes. Keep state current during the work when affected information changes; preserve other valid context. Record partial progress and failed verification before stopping when possible. If explicit edit restrictions prevent recording, report which records may be stale.
 
 Consolidate affected state topics during routine updates. This does not require a full-history review or an alignment pass; leave unrelated valid context intact.
 
@@ -46,7 +44,7 @@ Use when the user explicitly authorizes a bounded repair of an evidenced failure
 
 Flow:
 
-1. Read the newest failure, error, or drift evidence first, then `.pacenote/state.md` and relevant entries in `.pacenote/journal.md` and `.pacenote/decisions.md` using the required read order in `SKILL.md` when the Project Control Block exists.
+1. Read the newest failure, error, or drift evidence first, then follow the [required read order](../SKILL.md#required-read-order) when the Project Control Block exists.
 2. Group visible failures by likely root cause.
 3. Avoid broad rewrites of unrelated passing areas.
 4. Apply the smallest durable fix.
@@ -113,6 +111,8 @@ templates/state.template.md      -> .pacenote/state.md
 templates/journal.template.md    -> .pacenote/journal.md
 templates/decisions.template.md  -> .pacenote/decisions.md
 ```
+
+Template entries are examples, not established project facts. Replace placeholders with actual information. If no durable decision exists, omit the example decision entry and retain only the document title and purpose; do not create an empty or invented active `D0001`.
 
 Do not overwrite existing live Pacenote files. If some files exist and others are missing, ask before filling the gaps unless the user already authorized repair.
 

@@ -76,83 +76,10 @@ Record a durable decision when it is made or changed; do not defer it until alig
 
 Continue the project's existing numbering during routine updates; no full-history uniqueness scan is required per entry. Avoid reusing an ID already known to be in use. During requested alignment, check duplicate IDs and ambiguous references and apply the historical correction rules in `recovery.md`. Resolve ambiguity immediately only when it affects current work.
 
-## Suggested sections
+## Templates and entry guidance
 
-### `state.md`
+For authorized creation, use the maintained templates rather than duplicating their schemas here:
 
-```md
-# Pacenote State
-
-## Current objective
-
-## Current state
-
-<!-- Optional: include when relevant working records exist.
-
-## Record locations and responsibilities
-
-Describe their paths, responsibilities, update conditions, and
-relationships to the core records. Reuse an existing index if suitable.
--->
-
-## Known facts
-
-## Open blockers / uncertainty
-
-## Latest evidence
-
-## Next action
-```
-
-### `journal.md`
-
-```md
-# Pacenote Journal
-
-## T0001 — YYYY-MM-DDTHH:MM:SS+08:00 — entry title
-
-Type: read | execute | fix | verification | state_drift | handoff
-Actor: Codex
-Objective: ...
-
-Action:
-- ...
-
-Evidence:
-- ...
-
-Result:
-- ...
-
-State impact:
-- ...
-
-Decisions:
-- Updated D0001 / no decision update.
-```
-
-### `decisions.md`
-
-```md
-# Pacenote Decisions
-
-## D0001 — Decision title
-
-Date: YYYY-MM-DD
-Status: active
-Related journal: T0001
-
-Decision:
-- ...
-
-Rationale:
-- ...
-
-Optional:
-- Supersedes: D#### — affected scope (only when replacing a decision)
-- Alternatives considered:
-- Consequences:
-- Revisit when:
-```
-
-Keep `Decision`, `Rationale`, and `Related journal` as the normal minimum. Use optional fields only when they add future value.
+- [State template](../templates/state.template.md): current objective, state, evidence, uncertainty, and next action; include record locations and responsibilities only when relevant.
+- [Journal template](../templates/journal.template.md): entry ID and timestamp, type, actor, objective, actions, evidence, results, state impact, and decision-update summary.
+- [Decisions template](../templates/decisions.template.md): decision and rationale, with a related journal reference when applicable. Use optional fields only when they add future value.

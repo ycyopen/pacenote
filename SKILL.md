@@ -24,11 +24,13 @@ Use the matching entry when the user requests an operation by name or describes 
 |---|---|---|
 | `init` | [pacenote-init](skills/pacenote-init/SKILL.md) | Create project records without overwriting existing records. |
 | `tidy` | [pacenote-tidy](skills/pacenote-tidy/SKILL.md) | Update and condense records using known progress and available evidence. |
-| `align` | [pacenote-align](skills/pacenote-align/SKILL.md) | Check records against each other and actual project evidence within the requested scope. |
+| `align` | [pacenote-align](skills/pacenote-align/SKILL.md) | Check and correct records against each other and actual project evidence within the requested scope. |
 
 Otherwise, follow the normal task workflow, including routine maintenance during authorized work. Routine updates and handoff do not automatically start a tidy or alignment pass.
 
-Operation entries read this file for shared rules; continue their selected operation rather than routing back to the entry. Operations select the work, not its authorization: explicit read-only restrictions always take precedence.
+Operation entries read this file for shared rules; continue their selected operation rather than routing back to the entry. Loading or automatically selecting an entry does not grant write authority.
+
+A user's request to run init, tidy, or align, including direct invocation of an operation entry, authorizes that operation's described Pacenote record changes for the target project. A request only to inspect, check, or preview remains read-only even when it names an operation. These operations do not authorize unrelated project changes or a Git commit; if the target or scope is unclear, ask before writing.
 
 ## Core controls and mode selection
 
@@ -37,9 +39,7 @@ At the start of each task, explicitly state the mode, intended action, and scope
 1. Without explicit write authorization, or when writes are forbidden, use `mode=read`: inspect records, authoritative sources, and actual project state without modifying files.
 2. With explicit write authorization and a bounded objective, use `mode=fix` for an evidenced failure, state drift, or abnormal interruption; use `mode=execute` for other changes, including normal continuation. Both require implementation checks, outcome verification, and affected record updates; fix keeps repairs focused on the failure evidence.
 3. If the objective or scope is unclear, remain in `mode=read` until clarified.
-
-- `confirm=ask` by default: explain the next meaningful write before doing it.
-- `confirm=proceed` only when the user gives a bounded objective that already authorizes the relevant work.
+4. Before work would exceed the existing authorization, return to `mode=read`, explain the proposed scope expansion, and ask the user. Remain read-only until the needed authorization is given.
 
 An existing `.pacenote/` determines what to read, not permission to write. Discovering a problem does not authorize repair. A request to implement or repair a specified change is explicit authorization within that scope; inspection, discussion, or an ambiguous request to continue is not. In read mode, report proposed corrections in chat.
 
@@ -67,7 +67,9 @@ Within the authorized scope, update records whose information has changed. Keep 
 
 ## Source-of-truth priority
 
-For current state and requirements, prefer:
+Determine goals, acceptance criteria, and constraints from the current authorized user requirements, authoritative project requirements, and applicable decisions. Respect explicit changes or replacements; otherwise report unresolved conflicts rather than silently replacing a requirement or decision.
+
+For factual claims about current state, prefer:
 
 1. Direct current evidence from the repository, system, tests, user-provided output, or external verifier.
 2. Authoritative project sources such as specs, issue trackers, docs, CI, tests, or maintainer instructions.
@@ -75,7 +77,9 @@ For current state and requirements, prefer:
 4. Historical `.pacenote/journal.md` and `.pacenote/decisions.md`.
 5. Chat memory or assumptions.
 
-If Pacenote conflicts with direct evidence, treat it as state drift. Stop broad changes, rebuild current truth, and update Pacenote only if writes are authorized.
+A result falling short of a requirement is a gap to record, not permission to lower the requirement. If a recorded factual claim conflicts with direct evidence, treat it as state drift. Stop broad changes, rebuild current truth, and update Pacenote only if writes are authorized.
+
+Keep observations separate from hypotheses and interpretations. Tie verification claims to the artifact or version actually checked; results from before later changes are not fresh verification of the changed work. Preserve uncertainty and pending checks.
 
 ## Required read order
 
@@ -96,7 +100,7 @@ After every logically complete `execute` or `fix` change group:
 
 - Run an implementation check to confirm the intended change landed.
 - Run or delegate outcome verification, and state what was not verified.
-- Append `.pacenote/journal.md` with the action, evidence, checks, result, and state impact.
+- Append `.pacenote/journal.md` with the action, evidence, checks, result, and state impact. Preserve historical entries; append corrections rather than silently rewriting past results.
 - Keep `.pacenote/state.md` current whenever work changes the objective, progress, known facts, verification status, blockers, or next action. Update affected topics in place, consolidating each into its current status rather than accumulating checkpoint summaries. Preserve other still-valid handoff context; do not replace the whole snapshot with the latest action summary.
 - Record durable decisions when they are made or changed, including which earlier decision or part they replace. If nothing decision-worthy changed, leave `decisions.md` unchanged and say so in the journal entry.
 
@@ -118,10 +122,12 @@ Handoff does not automatically require a full alignment pass.
 
 ## References
 
-- `references/state-files.md`: file responsibilities, schemas, and entry formats.
-- `references/workflow.md`: detailed read/execute/fix, init, tidy, alignment, and handoff workflows.
-- `references/recovery.md`: state drift, handoff, and recovery rules.
-- `references/verification.md`: implementation checks and outcome verification.
+- [references/state-files.md](references/state-files.md): read before creating or updating records for file responsibilities, IDs, and entry guidance.
+- [references/workflow.md](references/workflow.md): read the applicable workflow for mode-specific execution or a requested operation.
+- [references/recovery.md](references/recovery.md): read when drift, interrupted work, missing Pacenote files, or historical corrections are involved.
+- [references/verification.md](references/verification.md): read before verifying an outcome or reporting completion for evidence boundaries and reporting requirements.
+
+Reuse already-read guidance while it remains current and applicable; do not load unrelated references or reread every reference on each turn.
 
 ## Templates
 
