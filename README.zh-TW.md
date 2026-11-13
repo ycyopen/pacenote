@@ -51,7 +51,24 @@ Pacenote 在專案內使用三個 Markdown 檔案：
 5. 確認修改確實落地，並驗證結果；若驗證待完成或交由他人執行，就明確回報。
 6. 保持受影響的狀態最新，記錄重要工作節點，並保存值得延續的決策。
 
-工作期間要保持狀態最新，失敗或中斷時也要記錄。需要檢查紀錄的一致性與完整性時，再要求文件對齊，不必每輪或每次交接都做。
+工作期間要保持狀態最新，失敗或中斷時也要記錄。紀錄需要更新與精簡時使用 tidy（整理）；需要核對一致性、完整性及與實際專案證據的差異時使用 align（核對）。不必每輪或每次交接都執行。
+
+### 操作入口
+
+Pacenote 是同一套套件，提供主入口與三個操作入口，共用協定、流程與模板。
+
+| 入口 | 用途 |
+|---|---|
+| `pacenote` | 查看或接續工作，並在已授權任務期間維護既有紀錄。 |
+| [`pacenote-init`](skills/pacenote-init/SKILL.md) | 建立專案紀錄，不覆蓋既有內容。 |
+| [`pacenote-tidy`](skills/pacenote-tidy/SKILL.md) | 依已知進展與現有證據更新、精簡紀錄，不啟動全面核實。 |
+| [`pacenote-align`](skills/pacenote-align/SKILL.md) | 在指定範圍核對紀錄彼此及與實際專案證據的差異，依授權修正。 |
+
+日常維護不需要另外呼叫 update。Tidy 可以用於交接前整理；一般交接仍由主入口處理。Align 已包含必要的更新與精簡，不必完成後再呼叫一次 tidy。
+
+Tidy 主要整理目前的 state 快照。必要時可以向 journal 補記尚未保存的歷史或有意義的整理節點，但不會壓縮、重寫、刪除或重新編號既有 journal 紀錄。不需要修改時，不硬加一筆紀錄。
+
+操作說明要做什麼；`read`、`execute`、`fix` 說明目前如何進行。即使指定操作，預覽或僅檢查的要求仍維持唯讀。這些操作都不授權無關的專案修改或 Git commit。
 
 ### 使用模式與授權
 
@@ -79,7 +96,9 @@ Git 追蹤檔案版本；Pacenote 追蹤專案的語意狀態。Pacenote 的維�
 
 ## 安裝
 
-將這個 repository 放進目前 agent client 設定的 skill 目錄，資料夾名稱使用 `pacenote`。保留 `SKILL.md`、`references/`、`templates/` 與 `agents/` 的相對結構。
+將這個 repository 放進目前 agent client 設定的 skill 目錄，資料夾名稱使用 `pacenote`。保留 `SKILL.md`、`skills/`、`references/`、`templates/` 與 `agents/` 的相對結構；操作入口引用共用檔案，不各自複製規則。
+
+不同 client 對巢狀入口的發現方式可能不同，直接呼叫前應確認三個操作名稱已出現在清單中。主入口也能依 init、tidy、align 的要求讀取對應入口；若要讓各操作出現在 client 的選單中，可能需要額外的發現設定。
 
 Skill 目錄放可重複使用的規則。各專案的 `.pacenote/` 放自己的紀錄。
 
@@ -96,6 +115,18 @@ git -C <pacenote-skill-directory> pull --ff-only
 更新前先檢查本地對 skill 的修改。更新 skill 不會自動重寫既有專案紀錄。
 
 ## 使用範例
+
+### 選擇操作
+
+在 Codex 已發現操作入口時，可以直接選擇或提及：
+
+```text
+$pacenote-init
+$pacenote-tidy
+$pacenote-align
+```
+
+其他 client 的呼叫前綴可能不同。也可以在主入口以操作名稱或目的提出要求。請在要求中說明目標專案，以及編輯或驗證限制。
 
 ### 為新專案建立紀錄
 
@@ -138,13 +169,23 @@ Agent 使用 `mode=execute` 或 `mode=fix`，驗證相關修改，並在任務�
 
 對齊是在檢查紀錄，本身不代表專案裡的每個說法都已經驗證正確。
 
+### 更新與精簡紀錄
+
+```text
+依已知進展 tidy 這個專案的 Pacenote 紀錄。
+合併 state 的重複內容，保留歷史與待驗證事項，不執行全面對齊。
+```
+
+Tidy 會在編輯後檢查受影響的紀錄，本身不授權新實驗、執行時測試或廣泛事實查核。
+
 ## 檔案介紹
 
 | 路徑 | 用途 |
 |---|---|
-| [`SKILL.md`](SKILL.md) | 執行時規則與核心控制。 |
+| [`SKILL.md`](SKILL.md) | 主入口、共通規則與操作路由。 |
+| [`skills/`](skills/) | init、tidy、align 操作入口。 |
 | [`references/state-files.md`](references/state-files.md) | 檔案分工、紀錄格式與版本參照。 |
-| [`references/workflow.md`](references/workflow.md) | read、execute、fix、建立與對齊流程。 |
+| [`references/workflow.md`](references/workflow.md) | read、execute、fix、建立、tidy、對齊與交接流程。 |
 | [`references/verification.md`](references/verification.md) | Implementation checks、outcome verification 與證據邊界。 |
 | [`references/recovery.md`](references/recovery.md) | 交接、中斷的工作、狀態偏移與歷史修正。 |
 | [`templates/`](templates/) | 經授權建立專案紀錄時使用的模板。 |

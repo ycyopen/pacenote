@@ -51,7 +51,24 @@ Keep additional working records wherever the project already maintains them. Sta
 5. Confirm that changes landed and verify the outcome, or report pending or delegated verification.
 6. Keep affected state current, record meaningful checkpoints, and preserve decisions when they matter.
 
-Keep state current during the work, including after failed or interrupted attempts. Request document alignment when you need a review of record consistency and completeness, rather than running one after each turn or handoff.
+Keep state current during the work, including after failed or interrupted attempts. Request tidy when records need updating and condensing, or align when you need a review of consistency, completeness, and agreement with actual project evidence. Neither is required after each turn or handoff.
+
+### Operations
+
+Pacenote is one package with a main entry and three operation entries. They share the same protocol, workflows, and templates.
+
+| Entry | Purpose |
+|---|---|
+| `pacenote` | Inspect or resume work and maintain existing records during authorized tasks. |
+| [`pacenote-init`](skills/pacenote-init/SKILL.md) | Create project records without overwriting existing records. |
+| [`pacenote-tidy`](skills/pacenote-tidy/SKILL.md) | Update and condense records using known progress and available evidence, without a comprehensive audit. |
+| [`pacenote-align`](skills/pacenote-align/SKILL.md) | Check records against each other and actual project evidence within the requested scope; correct records as authorized. |
+
+Routine maintenance does not need a separate update operation. Tidy can prepare records before handoff; ordinary handoff remains part of the main entry. Align includes necessary updating and condensing, so a separate tidy is not required afterward.
+
+Tidy primarily consolidates the current state snapshot. It may append missing history or a meaningful tidy checkpoint to the journal, but does not condense, rewrite, delete, or renumber existing journal entries. If no changes are needed, it does not manufacture an entry.
+
+Operations describe the requested work; `read`, `execute`, and `fix` describe how it may proceed. A preview or inspection-only request stays read-only even when it names an operation. None of these operations authorizes unrelated project changes or a Git commit.
 
 ### Usage modes and authorization
 
@@ -79,7 +96,9 @@ Using Pacenote does not require putting `.pacenote/` in Git.
 
 ## Installation
 
-Place this repository in the skill directory configured for your agent client, using `pacenote` as the skill folder name. Keep `SKILL.md`, `references/`, `templates/`, and `agents/` together.
+Place this repository in the skill directory configured for your agent client, using `pacenote` as the skill folder name. Keep `SKILL.md`, `skills/`, `references/`, `templates/`, and `agents/` together; the operation entries reference the shared files rather than carrying copies.
+
+Nested entry discovery depends on the client. Check that the three operation names appear before relying on direct invocation. The main entry also routes to them when you request init, tidy, or align; exposing each operation in a client's selector may require additional discovery configuration.
 
 The skill directory contains reusable instructions. Each project's `.pacenote/` contains its own records.
 
@@ -96,6 +115,18 @@ git -C <pacenote-skill-directory> pull --ff-only
 Review local skill edits before updating. Updating the skill does not automatically rewrite existing project records.
 
 ## Usage
+
+### Select an operation
+
+In Codex, when the operation entries are discovered, select or mention them directly:
+
+```text
+$pacenote-init
+$pacenote-tidy
+$pacenote-align
+```
+
+Other clients may use a different invocation prefix. You can also ask the main Pacenote skill to perform the operation by name or purpose. Keep the target project and any edit or verification restrictions in the request.
 
 ### Create records for a new project
 
@@ -138,13 +169,23 @@ Update inconsistent or incomplete records, and report claims that still need ver
 
 Alignment reviews the records; it does not itself prove that every project claim is correct.
 
+### Update and condense records
+
+```text
+Tidy this project's Pacenote records using the known progress.
+Consolidate state, preserve history and pending verification, and do not run a full alignment audit.
+```
+
+Tidy checks the affected records after editing. It does not itself authorize new experiments, runtime tests, or broad fact-checking.
+
 ## Files
 
 | Path | Purpose |
 |---|---|
-| [`SKILL.md`](SKILL.md) | Runtime instructions and core controls. |
+| [`SKILL.md`](SKILL.md) | Main entry, shared controls, and operation routing. |
+| [`skills/`](skills/) | Init, tidy, and align operation entries. |
 | [`references/state-files.md`](references/state-files.md) | File responsibilities, entry formats, and version references. |
-| [`references/workflow.md`](references/workflow.md) | Read, execute, fix, creation, and alignment workflows. |
+| [`references/workflow.md`](references/workflow.md) | Read, execute, fix, creation, tidy, alignment, and handoff workflows. |
 | [`references/verification.md`](references/verification.md) | Implementation checks, outcome verification, and evidence boundaries. |
 | [`references/recovery.md`](references/recovery.md) | Handoff, interrupted work, state drift, and historical corrections. |
 | [`templates/`](templates/) | Templates for creating authorized project records. |
