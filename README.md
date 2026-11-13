@@ -197,7 +197,7 @@ Tidy checks the affected records after editing. It does not itself authorize new
 
 ## Status and limits
 
-Current tagged version: **0.2.0**.
+Current tagged version: **0.3.0**.
 
 Pacenote builds on the state-recording mechanisms of the NASA coursework skill and leaves out its course-specific system-operation rules. Development follows feedback from project use.
 
