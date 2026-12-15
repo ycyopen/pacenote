@@ -105,10 +105,9 @@ After every logically complete `execute` or `fix` change group, and before repor
 - Run an implementation check to confirm the intended change landed.
 - Run or delegate outcome verification, and state what was not verified.
 - Append `.pacenote/journal.md` with the action, evidence, checks, result, and state impact. Preserve historical entries; append corrections rather than silently rewriting past results.
-- Keep `.pacenote/state.md` current whenever work changes the objective, progress, known facts, verification status, blockers, or next action. Update affected topics in place, consolidating each into its current status rather than accumulating checkpoint summaries. Preserve other still-valid handoff context; do not replace the whole snapshot with the latest action summary. When a topic changes, rewrite it in place as its current status; once the journal preserves the superseded content, remove it from state. Update the state's last-updated time and updater.
-- Record durable decisions when they are made or changed, including which earlier decision or part they replace. If nothing decision-worthy changed, leave `decisions.md` unchanged and say so in the journal entry. Re-evaluate any decision, including user-made ones, when the assumptions, evidence, or environment it depends on change or when it looks unreasonable, and report with the reason. User-made decisions change only with the user's approval, within the scope recorded for them.
+- Keep `.pacenote/state.md` current whenever work changes the objective, progress, known facts, verification status, blockers, or next action. Rewrite affected topics in place as their current status, and remove superseded content once the journal preserves it; preserve other still-valid handoff context. Update the state's last-updated time and updater. A journal entry whose state impact is not reflected in `state.md` is incomplete.
+- Record durable decisions when they are made or changed, including which earlier decision or part they replace, and update them in the same pass as journal and state; if nothing decision-worthy changed, leave `decisions.md` unchanged. Re-evaluate any decision, including user-made ones, when the assumptions, evidence, or environment it depends on change or when it looks unreasonable, and report with the reason. User-made decisions change only with the user's approval, within the scope recorded for them.
 - When adding or changing a user requirement or another lasting constraint, tell the user in one line what was recorded and its scope.
-- Update journal, state, and decisions together in one pass. A journal entry whose state impact is not reflected in `state.md` is incomplete.
 
 Record meaningful checkpoints and partial failures before pausing when possible, including completed work, remaining work, and pending verification. Do not wait for success to document changed state; individual commands do not each need an entry.
 
@@ -118,9 +117,15 @@ Do not treat `decisions.md` as a command log. Operational sequence and verificat
 
 ## Routine maintenance and requested operations
 
-Routine updates keep state current; they do not require a full history scan or cross-file audit. Use tidy for requested updating and condensing, and align for a requested consistency and evidence review. Tidy and align run when the user requests them or accepts a suggestion. Suggest them once, in one line with the reason and expected cost, when the phase or objective changes (tidy and align), before handing off to another agent or session or an expected context compaction (tidy), or when a topic has several versions or contradictions (tidy, or align if contradictions are widespread). A declined suggestion stands for that occasion.
+Routine updates keep state current without a full history scan or cross-file audit. Use tidy for requested updating and condensing, and align for a requested consistency and evidence review. Tidy and align run when the user requests them or accepts a suggestion. At these occasions, act once, in one line each:
 
-When the phase or objective changes, before a handoff, or before an expected context compaction, check whether current work still serves the Goal in state and report any drift. At phase or objective changes and whenever tidy is suggested, list the constraints currently shaping the work, one line each with its source: user requirements, design intent still in effect, task scope and resource limits, external specifications and environment limits, and agent decisions that restrict options. The user can confirm, change, or retire user-set items; external limits change only when their source does. The review does not pause authorized work, and no response is not a reconfirmation.
+| Occasion | Actions |
+|---|---|
+| Phase or objective change | Suggest tidy and align; check for Goal drift; list current constraints for review |
+| Before a handoff or expected context compaction | Suggest tidy; the outgoing agent checks for Goal drift, and the incoming agent checks again after reading |
+| A topic has several versions or contradictions | Suggest tidy, or align if contradictions are widespread |
+
+Each suggestion states the reason and expected cost; a declined suggestion stands for that occasion. The constraint list gives each item's source: user requirements, design intent still in effect, task scope and resource limits, external specifications and environment limits, and agent decisions that restrict options. The user can confirm, change, or retire user-set items; external limits change only when their source does. The review does not pause authorized work, and no response is not a reconfirmation.
 
 Resolve a discovered contradiction that affects current state or the next action locally, or mark it uncertain, without waiting for an alignment pass. Inspection alone does not authorize document edits. Follow the user's chosen fact-checking method; document consistency is not proof that project claims are true.
 
