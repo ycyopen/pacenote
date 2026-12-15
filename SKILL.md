@@ -65,6 +65,8 @@ Discuss new ongoing records before introducing them when neither existing conven
 
 Within the authorized scope, update records whose information has changed. Keep detailed content in the responsible document and use necessary summaries and references elsewhere.
 
+When a recording convention changes, mark the cutover point in the affected record and keep earlier entries where they are; migrate all earlier entries only when the user asks.
+
 ## Source-of-truth priority
 
 Determine goals, acceptance criteria, and constraints from the current authorized user requirements, authoritative project requirements, and applicable decisions. Respect explicit changes or replacements; otherwise report unresolved conflicts rather than silently replacing a requirement or decision.
@@ -98,7 +100,7 @@ Re-examine what you read with your own judgment, including user requirements and
 
 ## Update rules
 
-After every logically complete `execute` or `fix` change group, and before reporting a new result, finding, decision, blocker, or completion to the user:
+After every logically complete `execute` or `fix` change group, and before reporting a new result, finding, decision, blocker, or completion that changes recorded state:
 
 - Run an implementation check to confirm the intended change landed.
 - Run or delegate outcome verification, and state what was not verified.

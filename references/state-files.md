@@ -32,6 +32,10 @@ Keep each topic focused on its current status. Remove resolved blockers, superse
 
 Record a user requirement when the user states it as a requirement or confirms it, and tell the user explicitly that it was recorded and with what scope. When a remark is ambiguous and treating it as a lasting requirement would materially affect future work, ask the user before recording it as such. Note each requirement's scope and source.
 
+Keep an interpretation with the data it interprets, in the responsible record, labelled with who made it; it is a reference, and the data prevails. State carries the current conclusion in one line with a pointer. Without a separate record, put a short interpretation in the journal entry's results, labelled the same way.
+
+When a record set is retired, mark the top of its state as archived with the date and successor location.
+
 Record a reference Git commit in state when it helps handoff or identifies the version tested.
 
 Update affected facts, progress, verification, blockers, and next actions whenever they change during authorized work. Preserve still-valid objectives, constraints, decisions, and uncertainty. A new action summary must not replace the whole handoff snapshot. Include useful references to entries in `.pacenote/journal.md` and `.pacenote/decisions.md` so the next agent can read relevant history; these references do not replace reading relevant entries in both files.
