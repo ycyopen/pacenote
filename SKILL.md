@@ -26,7 +26,7 @@ Use the matching entry when the user requests an operation by name or describes 
 | `tidy` | [pacenote-tidy](skills/pacenote-tidy/SKILL.md) | Update and condense records using known progress and available evidence. |
 | `align` | [pacenote-align](skills/pacenote-align/SKILL.md) | Check and correct records against each other and actual project evidence within the requested scope. |
 
-Otherwise, follow the normal task workflow, including routine maintenance during authorized work. Routine updates and handoff do not automatically start a tidy or alignment pass.
+Otherwise, follow the normal task workflow, including routine maintenance during authorized work. Routine updates and handoff keep records current; tidy and align run on request or after an accepted suggestion, as described in [Routine maintenance](#routine-maintenance-and-requested-operations).
 
 Operation entries read this file for shared rules; continue their selected operation rather than routing back to the entry. Loading or automatically selecting an entry does not grant write authority.
 
@@ -96,27 +96,32 @@ Do not rely on default file search alone; explicitly check hidden `.pacenote/`.
 
 ## Update rules
 
-After every logically complete `execute` or `fix` change group:
+After every logically complete `execute` or `fix` change group, and before reporting a new result, finding, decision, blocker, or completion to the user:
 
 - Run an implementation check to confirm the intended change landed.
 - Run or delegate outcome verification, and state what was not verified.
 - Append `.pacenote/journal.md` with the action, evidence, checks, result, and state impact. Preserve historical entries; append corrections rather than silently rewriting past results.
-- Keep `.pacenote/state.md` current whenever work changes the objective, progress, known facts, verification status, blockers, or next action. Update affected topics in place, consolidating each into its current status rather than accumulating checkpoint summaries. Preserve other still-valid handoff context; do not replace the whole snapshot with the latest action summary.
+- Keep `.pacenote/state.md` current whenever work changes the objective, progress, known facts, verification status, blockers, or next action. Update affected topics in place, consolidating each into its current status rather than accumulating checkpoint summaries. Preserve other still-valid handoff context; do not replace the whole snapshot with the latest action summary. When a topic changes, rewrite it in place as its current status; once the journal preserves the superseded content, remove it from state. Update the state's last-updated time and updater.
 - Record durable decisions when they are made or changed, including which earlier decision or part they replace. If nothing decision-worthy changed, leave `decisions.md` unchanged and say so in the journal entry.
+- Update journal, state, and decisions together in one pass. A journal entry whose state impact is not reflected in `state.md` is incomplete.
 
 Record meaningful checkpoints and partial failures before pausing when possible, including completed work, remaining work, and pending verification. Do not wait for success to document changed state; individual commands do not each need an entry.
+
+During discussion, record new objectives or findings worth keeping when writes are authorized, and mention in the reply anything not yet recorded.
 
 Do not treat `decisions.md` as a command log. Operational sequence and verification belong in `journal.md`.
 
 ## Routine maintenance and requested operations
 
-Routine updates keep state current; they do not require a full history scan or cross-file audit. Use tidy for requested updating and condensing, and align for a requested consistency and evidence review. Do not schedule automatic alignment or recurring reminders.
+Routine updates keep state current; they do not require a full history scan or cross-file audit. Use tidy for requested updating and condensing, and align for a requested consistency and evidence review. Tidy and align run when the user requests them or accepts a suggestion. Suggest them once, in one line with the reason and expected cost, when the phase or objective changes (tidy and align), before handing off to another agent or session or an expected context compaction (tidy), or when a topic has several versions or contradictions (tidy, or align if contradictions are widespread). A declined suggestion stands for that occasion.
 
 Resolve a discovered contradiction that affects current state or the next action locally, or mark it uncertain, without waiting for an alignment pass. Inspection alone does not authorize document edits. Follow the user's chosen fact-checking method; document consistency is not proof that project claims are true.
 
 ## Handoff
 
 On compaction, model switch, "接手", "跟上目前狀態", or similar, re-read this file and follow the required read order above. Continue from durable state and direct evidence, not chat memory alone.
+
+Compare the state's last-updated time with the newest journal and working-record entries; if newer evidence is not reflected, report the state as possibly stale before relying on it.
 
 Handoff does not automatically require a full alignment pass.
 
