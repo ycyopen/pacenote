@@ -34,9 +34,9 @@ Pacenote uses three Markdown files inside the project:
 └── decisions.md
 ```
 
-- `state.md`: current objective, progress, known facts, uncertainty, verification status, and next action.
+- `state.md`: overall goal with design intent and user requirements, current segment, progress, known facts, uncertainty, verification status, next action, and when and by whom it was last updated.
 - `journal.md`: work checkpoints, evidence, results, failed attempts, and partial progress.
-- `decisions.md`: choices that affect later work, their rationale and trade-offs, and replacements of earlier decisions.
+- `decisions.md`: choices that affect later work, who made them, their rationale and trade-offs, and replacements of earlier decisions.
 
 These files form the project's **Project Control Block**, a term borrowed from operating systems. An agent saves enough state for another session to resume work, summarizing actions and results rather than copying the entire chat or command output.
 
@@ -44,14 +44,14 @@ Keep additional working records wherever the project already maintains them. Sta
 
 ### Default workflow
 
-1. Read the current state, relevant journal entries, and applicable decisions.
+1. Read the current state, relevant journal entries, and applicable decisions, and re-examine them with your own judgment.
 2. Check the actual project evidence needed for the request.
 3. State the mode, intended action, and scope before working.
 4. Perform authorized work toward a bounded objective.
 5. Confirm that changes landed and verify the outcome, or report pending or delegated verification.
-6. Keep affected state current, record meaningful checkpoints, and preserve decisions when they matter.
+6. Update journal, state, and decisions together, including before reporting new results, and preserve decisions when they matter.
 
-Keep state current during the work, including after failed or interrupted attempts. Request tidy when records need updating and condensing, or align when you need a review of consistency, completeness, and agreement with actual project evidence. Neither is required after each turn or handoff.
+Keep state current during the work, including after failed or interrupted attempts. Request tidy when records need updating and condensing, or align when you need a review of consistency, completeness, and agreement with actual project evidence. Neither is required after each turn or handoff. The agent suggests them at phase changes, before a handoff or expected context compaction, or when a topic shows several versions or contradictions, and at those points checks for goal drift and lists the constraints shaping the work for review.
 
 ### Operations
 

@@ -2,7 +2,13 @@
 
 - Last updated: <time> by <agent or session>
 
-## Current objective
+## Goal
+
+- Overall goal:
+- Design intent still in effect:
+- User requirements (stated or confirmed; scope):
+
+## Current segment
 
 - Objective:
 - Bounded endpoint:

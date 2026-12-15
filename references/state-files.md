@@ -19,7 +19,8 @@ Answer: "Where are we now?"
 
 Keep only current semantic truth needed by the next agent:
 
-- current objective and bounded endpoint, if any;
+- overall goal, design intent still in effect, and user requirements;
+- current segment objective and bounded endpoint, if any;
 - current project state;
 - known facts with evidence refs;
 - open blockers and uncertainty;
@@ -28,6 +29,8 @@ Keep only current semantic truth needed by the next agent:
 - locations and responsibilities of relevant working records, if any.
 
 Keep each topic focused on its current status. Remove resolved blockers, superseded next actions, and completed-event details that no longer affect current work, after ensuring their history is preserved in the journal or the responsible project record. Retain relevant completion status, constraints, uncertainty, and evidence references.
+
+Record a user requirement when the user states it as a requirement or confirms it, and tell the user explicitly that it was recorded and with what scope. When a remark is ambiguous and treating it as a lasting requirement would materially affect future work, ask the user before recording it as such. Note each requirement's scope and source.
 
 Record a reference Git commit in state when it helps handoff or identifies the version tested.
 
@@ -80,6 +83,6 @@ Continue the project's existing numbering during routine updates; no full-histor
 
 For authorized creation, use the maintained templates rather than duplicating their schemas here:
 
-- [State template](../templates/state.template.md): current objective, state, evidence, uncertainty, and next action; include record locations and responsibilities only when relevant.
+- [State template](../templates/state.template.md): overall goal, current segment, state, evidence, uncertainty, and next action; include record locations and responsibilities only when relevant.
 - [Journal template](../templates/journal.template.md): entry ID and timestamp, type, actor, objective, actions, evidence, results, state impact, and decision-update summary.
 - [Decisions template](../templates/decisions.template.md): decision and rationale, with a related journal reference when applicable. Use optional fields only when they add future value.

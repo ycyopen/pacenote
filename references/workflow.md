@@ -83,7 +83,7 @@ Use when the user requests a review of record consistency, completeness, or agre
 
 1. Follow the required read order in `SKILL.md`. Review current-state claims and relevant records across the agreed scope, including supporting history, prior failures, and known decision replacements. Prioritize uncertain items without treating a recent tail or sampled claims as complete coverage; a full journal reread is not required when unrelated history does not affect the review.
 2. Separate internal document contradictions from claims requiring project or external evidence. Obtain evidence only through the user's permitted fact-checking method; otherwise report or delegate the unresolved checks.
-3. Check that state covers the current objective, progress, constraints, evidence, blockers, and next action, and agrees with relevant records. Within the requested scope, check recorded locations and responsibilities.
+3. Check that state covers the overall goal, current objective, progress, constraints, evidence, blockers, and next action, and agrees with relevant records. Within the requested scope, check recorded locations and responsibilities.
 4. Check historical IDs, references, corrections, and decision replacements within the alignment scope. Use `recovery.md` for repairs.
 5. If edits are authorized, update and condense affected records using the tidy principles while preserving valid context and historical provenance; append a journal entry describing corrections and remaining uncertainty. Do not require a separate tidy operation. For inspection-only requests, report proposed corrections in chat.
 6. Read back the affected records and check their consistency. Report separately what was checked against project evidence and what remains pending.
@@ -102,7 +102,7 @@ Recommended creation triggers:
 - verified milestones or external checks need durable evidence;
 - the user asks for durable project state or handoff.
 
-Before creating records, inspect existing project files, authoritative requirements, and working-record conventions. Establish the current objective, evidence, uncertainty, and next action; do not infer completed work from an artifact alone. Do not add Pacenote alongside another suitable tracking system without the user's approval.
+Before creating records, inspect existing project files, authoritative requirements, and working-record conventions. Establish the overall goal, current objective, evidence, uncertainty, and next action; do not infer completed work from an artifact alone. Do not add Pacenote alongside another suitable tracking system without the user's approval.
 
 When creating, copy and populate:
 
@@ -122,7 +122,7 @@ Read back the created records, check their project paths and internal consistenc
 
 Before ending a long `execute` or `fix` session, make sure `state.md` includes:
 
-- current objective status;
+- overall goal and current objective status;
 - verified facts;
 - latest evidence refs;
 - blockers;
