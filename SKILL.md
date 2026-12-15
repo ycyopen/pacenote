@@ -79,7 +79,7 @@ For factual claims about current state, prefer:
 
 A result falling short of a requirement is a gap to record, not permission to lower the requirement. If a recorded factual claim conflicts with direct evidence, treat it as state drift. Stop broad changes, rebuild current truth, and update Pacenote only if writes are authorized.
 
-Keep observations separate from hypotheses and interpretations. Tie verification claims to the artifact or version actually checked; results from before later changes are not fresh verification of the changed work. Preserve uncertainty and pending checks.
+Keep observations separate from hypotheses and interpretations. Scope titles and summaries to the evidence, and mark untested options as untested with the reason they were deferred. Tie verification claims to the artifact or version actually checked; results from before later changes are not fresh verification of the changed work. Preserve uncertainty and pending checks.
 
 ## Required read order
 
