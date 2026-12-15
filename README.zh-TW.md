@@ -51,7 +51,7 @@ Pacenote 在專案內使用三個 Markdown 檔案：
 5. 確認修改確實落地，並驗證結果；若驗證待完成或交由他人執行，就明確回報。
 6. journal、state、decisions 一起更新，回報新結果前也要更新，並保存值得延續的決策。
 
-工作期間要保持狀態最新，失敗或中斷時也要記錄。紀錄需要更新與精簡時使用 tidy（整理）；需要核對一致性、完整性及與實際專案證據的差異時使用 align（核對）。不必每輪或每次交接都執行。換階段、交接或預計壓縮上下文前，或同一主題出現多個版本或矛盾時，agent 會提議執行；同時檢查目標是否漂移，並列出目前限制工作的條件供使用者回顧。
+工作期間要保持狀態最新，失敗或中斷時也要記錄。紀錄需要更新與精簡時使用 tidy（整理）；需要核對一致性、完整性及與實際專案證據的差異時使用 align（核對）。不必每輪或每次交接都執行。換階段、交接或預計壓縮上下文前，或同一主題出現多個版本或矛盾時，agent 會提議執行；同時檢查目標是否漂移；換階段或換目標時，另外列出目前限制工作的條件供使用者回顧；某個限制擋掉有證據支持的選項時，也會提出。
 
 ### 操作入口
 
@@ -191,7 +191,7 @@ Tidy 會在編輯後檢查受影響的紀錄，本身不授權新實驗、執行
 | [`references/state-files.md`](references/state-files.md) | 檔案分工、ID、條目指引與版本參照。 |
 | [`references/workflow.md`](references/workflow.md) | read、execute、fix、建立、tidy、對齊與交接流程。 |
 | [`references/verification.md`](references/verification.md) | Implementation checks、outcome verification 與證據邊界。 |
-| [`references/recovery.md`](references/recovery.md) | 交接、中斷的工作、狀態偏移與歷史修正。 |
+| [`references/recovery.md`](references/recovery.md) | 狀態偏移、中斷的工作、來源衝突、歷史修正與缺少的檔案。 |
 | [`templates/`](templates/) | 經授權建立專案紀錄時使用的模板。 |
 | [`agents/openai.yaml`](agents/openai.yaml) | Codex skill 的介面 metadata。 |
 

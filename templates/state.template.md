@@ -37,6 +37,7 @@ relationships to the core records. Reuse an existing index if suitable.
 ## Latest evidence
 
 - Relevant journal/decision IDs and what they support:
+- Verification status:
 
 ## Next action
 

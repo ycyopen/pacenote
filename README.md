@@ -51,7 +51,7 @@ Keep additional working records wherever the project already maintains them. Sta
 5. Confirm that changes landed and verify the outcome, or report pending or delegated verification.
 6. Update journal, state, and decisions together, including before reporting new results, and preserve decisions when they matter.
 
-Keep state current during the work, including after failed or interrupted attempts. Request tidy when records need updating and condensing, or align when you need a review of consistency, completeness, and agreement with actual project evidence. Neither is required after each turn or handoff. The agent suggests them at phase changes, before a handoff or expected context compaction, or when a topic shows several versions or contradictions, and at those points checks for goal drift and lists the constraints shaping the work for review.
+Keep state current during the work, including after failed or interrupted attempts. Request tidy when records need updating and condensing, or align when you need a review of consistency, completeness, and agreement with actual project evidence. Neither is required after each turn or handoff. The agent suggests them at phase changes, before a handoff or expected context compaction, or when a topic shows several versions or contradictions, and at those points checks for goal drift; at phase or objective changes it also lists the constraints shaping the work for review, and it raises any constraint that rules out an option the evidence favors.
 
 ### Operations
 
@@ -191,7 +191,7 @@ Tidy checks the affected records after editing. It does not itself authorize new
 | [`references/state-files.md`](references/state-files.md) | File responsibilities, IDs, entry guidance, and version references. |
 | [`references/workflow.md`](references/workflow.md) | Read, execute, fix, creation, tidy, alignment, and handoff workflows. |
 | [`references/verification.md`](references/verification.md) | Implementation checks, outcome verification, and evidence boundaries. |
-| [`references/recovery.md`](references/recovery.md) | Handoff, interrupted work, state drift, and historical corrections. |
+| [`references/recovery.md`](references/recovery.md) | State drift, interrupted work, conflicting sources, historical corrections, and missing files. |
 | [`templates/`](templates/) | Templates for creating authorized project records. |
 | [`agents/openai.yaml`](agents/openai.yaml) | Codex skill interface metadata. |
 

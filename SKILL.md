@@ -101,8 +101,7 @@ Re-examine what you read with your own judgment, including user requirements and
 
 After every logically complete `execute` or `fix` change group, and before reporting a new result, finding, decision, blocker, or completion that changes recorded state:
 
-- Run an implementation check to confirm the intended change landed.
-- Run or delegate outcome verification, and state what was not verified.
+- When the work changed files or systems, run an implementation check to confirm the intended change landed, and run or delegate outcome verification, stating what was not verified.
 - Append `.pacenote/journal.md` with the action, evidence, checks, result, and state impact. Preserve historical entries; append corrections rather than silently rewriting past results.
 - Keep `.pacenote/state.md` current whenever work changes the objective, progress, known facts, verification status, blockers, or next action. Rewrite affected topics in place as their current status, and remove superseded content once the journal preserves it; preserve other still-valid handoff context. Update the state's last-updated time and updater. A journal entry whose state impact is not reflected in `state.md` is incomplete.
 - Record durable decisions when they are made or changed, including which earlier decision or part they replace, and update them in the same pass as journal and state; if nothing decision-worthy changed, leave `decisions.md` unchanged. Re-evaluate any decision, including user-made ones, when the assumptions, evidence, or environment it depends on change or when it looks unreasonable, and report with the reason. User-made decisions change only with the user's approval, within the scope recorded for them.
@@ -124,7 +123,7 @@ Routine updates keep state current without a full history scan or cross-file aud
 | Before a handoff or expected context compaction | Suggest tidy; the outgoing agent checks for Goal drift, and the incoming agent checks again after reading |
 | A topic has several versions or contradictions | Suggest tidy, or align if contradictions are widespread |
 
-Each suggestion states the reason and expected cost; a declined suggestion stands for that occasion. The constraint list gives each item's source: user requirements, design intent still in effect, task scope and resource limits, external specifications and environment limits, and agent decisions that restrict options. The user can confirm, change, or retire user-set items; external limits change only when their source does. The review does not pause authorized work, and no response is not a reconfirmation.
+Each suggestion states the reason and expected cost; a declined suggestion stands for that occasion. The constraint list gives each item's source: user requirements, design intent still in effect, task scope and resource limits, external specifications and environment limits, and agent decisions that restrict options. The user can confirm, change, or retire user-set items; external limits change only when their source does. The review does not pause authorized work, and no response is not a reconfirmation. When a constraint rules out an option the evidence favors, name the constraint and what it excludes, and let the user decide whether it still holds.
 
 Resolve a discovered contradiction that affects current state or the next action locally, or mark it uncertain, without waiting for an alignment pass. Inspection alone does not authorize document edits. Follow the user's chosen fact-checking method; document consistency is not proof that project claims are true.
 
@@ -133,6 +132,8 @@ Resolve a discovered contradiction that affects current state or the next action
 On compaction, model switch, "接手", "跟上目前狀態", or similar, re-read this file and follow the required read order above. Continue from durable state and direct evidence, not chat memory alone.
 
 Compare the state's last-updated time with the newest journal and working-record entries; if newer evidence is not reflected, report the state as possibly stale before relying on it.
+
+Before continuing, check whether the current work still serves the Goal in state, and report any drift.
 
 Handoff does not automatically require a full alignment pass.
 

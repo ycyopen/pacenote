@@ -11,7 +11,7 @@ Flow:
 1. Check explicitly for `.pacenote/`.
 2. If present, follow the [required read order](../SKILL.md#required-read-order). Inspect authoritative project sources and actual state only as needed.
 3. Report any state drift without editing records.
-4. End with current objective, known facts, uncertainty, and the next bounded action.
+4. End with the overall goal, current segment, known facts, uncertainty, and the next bounded action.
 
 Do not create or update `.pacenote/` in read mode. If the user explicitly approves creation or relevant changes, state the bounded objective and switch to execute or fix mode before writing. Do not ask again for authorization already given.
 
