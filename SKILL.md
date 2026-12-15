@@ -28,7 +28,7 @@ Use the matching entry when the user requests an operation by name or describes 
 
 Otherwise, follow the normal task workflow, including routine maintenance during authorized work. Routine updates and handoff keep records current; tidy and align run on request or after an accepted suggestion, as described in [Routine maintenance](#routine-maintenance-and-requested-operations).
 
-Operation entries read this file for shared rules; continue their selected operation rather than routing back to the entry. Loading or automatically selecting an entry does not grant write authority.
+Operation entries read this file for shared rules; continue their selected operation rather than routing back to the entry.
 
 A user's request to run init, tidy, or align, including direct invocation of an operation entry, authorizes that operation's described Pacenote record changes for the target project. A request only to inspect, check, or preview remains read-only even when it names an operation. These operations do not authorize unrelated project changes or a Git commit; if the target or scope is unclear, ask before writing.
 
@@ -41,19 +41,18 @@ At the start of each task, explicitly state the mode, intended action, and scope
 3. If the objective or scope is unclear, remain in `mode=read` until clarified.
 4. Before work would exceed the existing authorization, return to `mode=read`, explain the proposed scope expansion, and ask the user. Remain read-only until the needed authorization is given.
 
-An existing `.pacenote/` determines what to read, not permission to write. Discovering a problem does not authorize repair. A request to implement or repair a specified change is explicit authorization within that scope; inspection, discussion, or an ambiguous request to continue is not. In read mode, report proposed corrections in chat.
+## Trigger and write authority
 
-## Trigger and write rules
+Read existing `.pacenote/` automatically when present and relevant to the user's task. Operation-specific authorization is described under [Operations](#operations).
 
-Read existing `.pacenote/` automatically when present and relevant to the user's task.
+Write only with explicit authorization for a bounded objective:
 
-When durable state would help the project, briefly explain why and suggest creating `.pacenote/`. Create it only with explicit user approval. Do not repeat the suggestion after the user declines unless circumstances materially change. See `references/workflow.md` for recommended creation triggers.
-
-During authorized implementation or repair, maintaining an existing `.pacenote/` is part of the task. Update affected records whenever project state changes; separate maintenance approval is not required.
-
-This does not authorize creating a new `.pacenote/`, unrelated historical cleanup, or committing changes. Respect explicit restrictions on edits, including "先不要改" or "do not modify", and report any resulting stale records.
-
-Do not write records for one-shot tasks fully resolved in chat or expand writes beyond the authorized scope. If the project already has another suitable tracking system, use it unless the user approves adding Pacenote.
+1. A request to implement or repair a specified change authorizes writes within that scope, including maintaining existing records; no separate maintenance approval is needed.
+2. An existing `.pacenote/`, a discovered problem, discussion, an ambiguous request to continue, or an automatically loaded or selected entry does not itself grant write authority. Without applicable authorization, remain in read mode and report proposed corrections in chat.
+3. Creating a new `.pacenote/` needs explicit approval. When durable state would help, explain why and suggest it once; after a decline, suggest again only if circumstances materially change. See `references/workflow.md` for triggers.
+4. Authorization covers only its stated scope; unrelated changes, historical cleanup, and commits each need their own explicit authorization. When the target or scope is unclear, ask before writing.
+5. Follow explicit edit restrictions such as "先不要改" or "do not modify", and report records left stale.
+6. Skip records for one-shot tasks resolved in chat. When the project already has another suitable tracking system, use it unless the user approves adding Pacenote.
 
 ## Record locations and responsibilities
 
