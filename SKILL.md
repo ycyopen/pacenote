@@ -68,7 +68,7 @@ When a recording convention changes, mark the cutover point in the affected reco
 
 ## Source-of-truth priority
 
-Determine goals, acceptance criteria, and constraints from the current authorized user requirements, authoritative project requirements, and applicable decisions. Respect explicit changes or replacements; otherwise report unresolved conflicts rather than silently replacing a requirement or decision.
+Determine goals, acceptance criteria, and constraints from the current authorized user requirements, authoritative project requirements, and applicable decisions. Check whether one source clearly supersedes another. Report unresolved conflicts and pause only the actions that depend on them. Continue independent work within the existing authorization.
 
 For factual claims about current state, prefer:
 
@@ -78,9 +78,9 @@ For factual claims about current state, prefer:
 4. Historical `.pacenote/journal.md` and `.pacenote/decisions.md`.
 5. Chat memory or assumptions.
 
-A result falling short of a requirement is a gap to record, not permission to lower the requirement. If a recorded factual claim conflicts with direct evidence, treat it as state drift. Stop broad changes, rebuild current truth, and update Pacenote only if writes are authorized.
+A result falling short of a requirement is a gap to record, not permission to lower the requirement. If a recorded factual claim conflicts with direct evidence, treat it as state drift. Pause changes that rely on the disputed claim, verify the affected facts, and update Pacenote only if writes are authorized.
 
-Keep observations separate from hypotheses and interpretations. Scope titles and summaries to the evidence, and mark untested options as untested with the reason they were deferred. Tie verification claims to the artifact or version actually checked; results from before later changes are not fresh verification of the changed work. Preserve uncertainty and pending checks.
+Keep observations separate from hypotheses and interpretations. Limit titles and conclusions to what the evidence supports. Distinguish a failed attempt, an inconclusive result, and an untested proposal. When summarizing or handing off promising work, preserve the finding, what remains unknown, why work paused, and when it may be worth revisiting. Tie verification claims to the artifact or version actually checked; results from before later changes are not fresh verification of the changed work. Preserve uncertainty and pending checks.
 
 ## Required read order
 
@@ -95,7 +95,9 @@ When `.pacenote/` exists:
 
 Do not rely on default file search alone; explicitly check hidden `.pacenote/`.
 
-Re-examine what you read with your own judgment, including user requirements and decisions, and raise anything that looks unreasonable or outdated, with the reason. Until it is resolved: carry forward verified facts within their applicable scope, follow requirements the user stated or confirmed, continue decisions while their basis and scope still hold, and treat earlier agents' interpretations and technical judgments as hypotheses open to re-evaluation with evidence.
+Distinguish explicit user requirements, external constraints, agreed strategies, temporary plans, and technical judgments. Apply verified facts and decisions within their documented scope. Approval of a starting approach alone leaves room for alternatives.
+
+Reassess decisions when their assumptions, evidence, or environment change or when they appear unreasonable. Explain the impact. Respect user requirements and agreed constraints, and obtain approval before changing a user's decision. Within the authorized goal and resource limits, independently reassess earlier agents' judgments, implementation choices, and temporary plans as new evidence emerges.
 
 ## Update rules
 
@@ -104,7 +106,7 @@ After every logically complete `execute` or `fix` change group, and before repor
 - When the work changed files or systems, run an implementation check to confirm the intended change landed, and run or delegate outcome verification, stating what was not verified.
 - Append `.pacenote/journal.md` with the action, evidence, checks, result, and state impact. Preserve historical entries; append corrections rather than silently rewriting past results.
 - Keep `.pacenote/state.md` current whenever work changes the objective, progress, known facts, verification status, blockers, or next action. Rewrite affected topics in place as their current status, and remove superseded content once the journal preserves it; preserve other still-valid handoff context. Update the state's last-updated time and updater. A journal entry whose state impact is not reflected in `state.md` is incomplete.
-- Record durable decisions when they are made or changed, including which earlier decision or part they replace, and update them in the same pass as journal and state; if nothing decision-worthy changed, leave `decisions.md` unchanged. Re-evaluate any decision, including user-made ones, when the assumptions, evidence, or environment it depends on change or when it looks unreasonable, and report with the reason. User-made decisions change only with the user's approval, within the scope recorded for them.
+- Record durable decisions in the same pass as journal and state when they are made or changed. Include their scope, relevant assumptions, and which earlier decision or part they replace. Otherwise leave `decisions.md` unchanged.
 - When adding or changing a user requirement or another lasting constraint, tell the user in one line what was recorded and its scope.
 
 Record meaningful checkpoints and partial failures before pausing when possible, including completed work, remaining work, and pending verification. Do not wait for success to document changed state; individual commands do not each need an entry.

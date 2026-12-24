@@ -44,14 +44,16 @@ Keep additional working records wherever the project already maintains them. Sta
 
 ### Default workflow
 
-1. Read the current state, relevant journal entries, and applicable decisions, and re-examine them with your own judgment.
+1. Read the current state, relevant journal entries, and applicable decisions. Reassess anything whose basis has changed or that looks unreasonable, and explain the impact.
 2. Check the actual project evidence needed for the request.
 3. State the mode, intended action, and scope before working.
 4. Perform authorized work toward a bounded objective.
 5. Confirm that changes landed and verify the outcome, or report pending or delegated verification.
 6. Update journal, state, and decisions together, including before reporting new results, and preserve decisions when they matter.
 
-Keep state current during the work, including after failed or interrupted attempts. Request tidy when records need updating and condensing, or align when you need a review of consistency, completeness, and agreement with actual project evidence. Neither is required after each turn or handoff. The agent suggests them at phase changes, before a handoff or expected context compaction, or when a topic shows several versions or contradictions, and at those points checks for goal drift; at phase or objective changes it also lists the constraints shaping the work for review, and it raises any constraint that rules out an option the evidence favors.
+Keep state current during the work, including after failed or interrupted attempts. Request tidy when records need updating and condensing, or align when you need a review of consistency, completeness, and agreement with actual project evidence. Neither is required after each turn or handoff. The agent suggests tidy and align at phase or objective changes, and tidy before a handoff or expected context compaction; it checks for goal drift on both occasions. When a topic shows several versions or contradictions, it suggests tidy, or align if contradictions are widespread. At phase or objective changes it also lists the constraints shaping the work for review, and it raises any constraint that rules out an option the evidence favors.
+
+When taking over, the agent compares the state's last-updated time with newer records. If newer evidence is not reflected, it reports the state as possibly stale before relying on it.
 
 ### Operations
 
@@ -89,6 +91,12 @@ The agent checks both whether the intended change landed and whether it achieved
 Records do not override direct evidence or authoritative project requirements. If they disagree with the actual project state, the agent investigates the discrepancy and corrects records only within its write authorization.
 
 Requirements and applicable decisions define what should be achieved; current evidence establishes what actually happened. Record a gap between them without lowering the requirement to match the result.
+
+The agent records the scope and assumptions behind decisions. A temporary plan applies within its stated limits. Agents can reassess technical choices as evidence changes, and must obtain approval before changing a user's decision.
+
+Summaries and handoffs distinguish failed attempts, inconclusive results, and untested ideas. They preserve promising findings, open questions, reasons for deferral, and conditions for revisiting them.
+
+When authoritative sources conflict, the agent checks whether one supersedes the other. An unresolved conflict pauses only the affected actions. Independent work can continue within the existing authorization.
 
 ### Git references
 
@@ -199,7 +207,7 @@ Tidy checks the affected records after editing. It does not itself authorize new
 
 Current tagged version: **0.4.0**.
 
-Pacenote builds on the state-recording mechanisms of the NASA coursework skill and leaves out its course-specific system-operation rules. Development follows feedback from project use.
+Pacenote builds on the state-recording mechanisms of [nasa-skill](https://github.com/ycyopen/nasa-skill), a skill for Network and System Administration (NA/SA) coursework, and leaves out its course-specific system-operation rules. Development follows feedback from project use.
 
 - The protocol does not guarantee correct facts, successful execution, or complete handoff.
 - Agent loading and compliance vary by model, client, context, and configuration.

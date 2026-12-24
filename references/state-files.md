@@ -28,7 +28,7 @@ Keep only current semantic truth needed by the next agent:
 - next recommended action;
 - locations and responsibilities of relevant working records, if any.
 
-Record a user requirement when the user states it as a requirement or confirms it, and tell the user explicitly that it was recorded and with what scope. When a remark is ambiguous and treating it as a lasting requirement would materially affect future work, ask the user before recording it as such. Note each requirement's scope and source.
+Record a user requirement when the user states it as a requirement or confirms it, and tell the user explicitly that it was recorded and with what scope. When a remark is ambiguous and treating it as a lasting requirement would materially affect future work, ask the user before recording it as such. Note each requirement's scope and source. If a plan or resource choice applies only to a particular task, phase, or period, keep that limit explicit so later agents can distinguish it from a standing requirement.
 
 Keep an interpretation with the data it interprets, in the responsible record, labelled with who made it; it is a reference, and the data prevails. State carries the current conclusion in one line with a pointer. Without a separate record, put a short interpretation in the journal entry's results, labelled the same way.
 

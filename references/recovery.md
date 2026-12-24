@@ -6,12 +6,12 @@ State drift exists when `.pacenote/` says one thing but direct current evidence 
 
 When drift is suspected:
 
-1. Stop broad edits.
-2. Switch to `mode=read`.
+1. Identify which actions depend on the disputed facts and pause them. If the impact is unclear, pause any potentially affected actions until you can establish the scope.
+2. Switch to `mode=read` for the affected work.
 3. Rebuild current truth from minimal read-only checks using the user's permitted verification method. If independent checks are reserved for the user or another verifier, report or delegate them instead of performing them yourself.
 4. Prefer direct evidence over stale Pacenote.
 5. If the correction is within existing authorization, announce the switch back to `mode=fix` before appending a `state_drift` entry to `journal.md` and updating `state.md`. If it exceeds that authorization, remain in read mode and ask the user first.
-6. Continue only after the next bounded action is clear.
+6. Resume the affected work once the next bounded action is clear and authorized.
 
 If the user forbids writes, report the proposed correction in chat and do not update Pacenote.
 
@@ -28,7 +28,7 @@ When prior work appears incomplete:
 
 Use the main skill's [source-of-truth rules](../SKILL.md#source-of-truth-priority), distinguishing governing requirements and decisions from factual evidence about current state. An unmet requirement does not authorize changing the requirement.
 
-When two authoritative project sources conflict, stop and report the conflict unless one source clearly supersedes the other.
+When authoritative sources conflict, check whether one clearly supersedes the other for the issue at hand. If the conflict remains unresolved, explain it and pause only the actions that depend on its resolution. Continue unrelated work within the existing authorization.
 
 Internal disagreement between state, journal, and decisions can be identified by reading the records; that alone does not establish which claim matches the project. Within authorized writes, correct or mark an affected current-state claim uncertain promptly; otherwise report the proposed correction in chat. Broader historical cleanup belongs in requested alignment.
 
