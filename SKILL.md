@@ -1,6 +1,6 @@
 ---
 name: pacenote
-description: Durable project-state protocol for AI agent continuity and handoff. Use when a project has an existing `.pacenote/` directory, when the user asks to resume from durable state, when work is expected to span sessions or agents, when state drift/recovery matters, or when authorized implementation work needs semantic state, evidence, and decisions recorded. Read-only tasks do not authorize file changes. Maintain existing records as part of authorized implementation or repair; creating a new `.pacenote/` requires explicit user approval. Respect explicit restrictions on edits.
+description: Persistent project state for AI agents. Keep goals, progress, and decisions across context compaction, long conversations, and session handoffs. Use when a project has an existing `.pacenote/` directory, when the user asks to resume from durable state, when work is expected to span sessions or agents, when state drift/recovery matters, or when authorized implementation work needs semantic state, evidence, and decisions recorded. Read-only tasks do not authorize file changes. Maintain existing records as part of authorized implementation or repair; creating a new `.pacenote/` requires explicit user approval. Respect explicit restrictions on edits.
 ---
 
 # Pacenote
