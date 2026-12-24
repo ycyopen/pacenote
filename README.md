@@ -1,6 +1,6 @@
 # Pacenote
 
-**Pace notes for AI agents.**
+**Pacenotes for AI agents.**
 
 Know where the project stands, how it got there, and where to go next, even after a new session, a switch to another agent, or context compaction.
 
@@ -18,7 +18,7 @@ Pacenote has three main purposes:
 
 - Remember: keep goals, requirements, current state, and next steps without relying only on the conversation or a compacted summary.
 - Understand what happened: see what an agent changed, why, and whether it was verified. When something breaks, trace it back to where it started and fix it from there.
-- Correct course: following the wrong pace notes still takes you the wrong way. At a new phase, or when new evidence appears, check whether earlier decisions and constraints still apply. Changing a user's decision requires their approval.
+- Correct course: following the wrong pacenotes still takes you the wrong way. At a new phase, or when new evidence appears, check whether earlier decisions and constraints still apply. Changing a user's decision requires their approval.
 
 Pacenote aims to stay general and lightweight. Projects can keep their own plans or experiment logs and describe what each one covers in `state.md`.
 
