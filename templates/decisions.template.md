@@ -9,7 +9,8 @@ Record durable decisions that affect future work, with who made them and what th
 Date: YYYY-MM-DD
 Status: active
 Decided by: user | <agent or session name>
-<!-- user: decided or approved by the user; otherwise name the agent or session. Record the decision's scope in Rationale or Revisit when; approving a starting approach does not rule out later alternatives. -->
+Scope:
+<!-- Decided by: user means decided or approved by the user. Scope: what it covers, how long it holds, and whether it is only a starting approach. -->
 Related journal: T0001
 
 Decision:

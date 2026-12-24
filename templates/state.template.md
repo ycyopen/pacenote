@@ -34,6 +34,12 @@ relationships to the core records. Reuse an existing index if suitable.
 
 - 
 
+## Deferred work
+
+<!-- Untested or paused ideas worth revisiting. Omit when none. -->
+
+- Idea; what is known; why it paused; when to revisit:
+
 ## Latest evidence
 
 - Relevant journal/decision IDs and what they support:

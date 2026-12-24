@@ -24,6 +24,7 @@ Keep only current semantic truth needed by the next agent:
 - current project state;
 - known facts with evidence refs;
 - open blockers and uncertainty;
+- deferred or untested work worth revisiting: what is known, why it paused, and when to revisit;
 - latest verification status;
 - next recommended action;
 - locations and responsibilities of relevant working records, if any.
